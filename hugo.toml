@@ -34,6 +34,10 @@ theme = 'PaperMod'
 # Allow semantic HTML in About colophon etc.
 [markup]
   [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.typographer]
+        # Keep ASCII apostrophe so Noto Serif SC does not render U+2019 at full-width 1em.
+        apostrophe = "'"
     [markup.goldmark.renderer]
       unsafe = true
 

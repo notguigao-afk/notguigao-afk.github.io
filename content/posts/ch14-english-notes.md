@@ -177,7 +177,7 @@ radical、repressive、reform-minded 都带有分类或评价，阅读时要留�
 
 原文片段：“owed his own rise in the party to its effects”（E）。
 
-这里不是欠钱，而是把成功、进步或地位归因于某个来源。常见搭配：owe one’s success to、owe much to。
+这里不是欠钱，而是把成功、进步或地位归因于某个来源。常见搭配：owe one's success to、owe much to。
 
 自拟例句：The project owes much of its success to careful preparation.
 
@@ -213,13 +213,13 @@ web 把彼此交错的联系比作网；这里的 connections 指人际关系和
 
 自译：我们需要运用更多专业知识来处理这个问题。
 
-### 9. over someone’s objections
+### 9. over someone's objections
 
-原文片段：“Over Hua’s objections”（H）。
+原文片段：“Over Hua's objections”（H）。
 
-表示尽管某人反对，某项行动或决定仍然推进。over 在这里表达越过反对意见，不是“关于”。常见相近形式是 over someone’s objection。
+表示尽管某人反对，某项行动或决定仍然推进。over 在这里表达越过反对意见，不是“关于”。常见相近形式是 over someone's objection。
 
-自拟例句：The proposal was approved over the committee’s objections.
+自拟例句：The proposal was approved over the committee's objections.
 
 自译：尽管委员会反对，这项提案仍获批准。
 
@@ -285,7 +285,7 @@ EPUB 没有可稳定通用的页码。下文用段落开头定位，在本节内
 | D | Deng found himself labeled… |
 | E | In September there was a critical juncture… |
 | F | Deng Xiaoping did not wish to abolish… |
-| G | The turning point for China was Hua Guofeng’s power… |
+| G | The turning point for China was Hua Guofeng's power… |
 | H | Deng also brilliantly began… |
 | I | Now that Deng and the reformers… |
 | J | It was the rural economy that took off first. |

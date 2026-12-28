@@ -23,7 +23,7 @@ summary = '从“黑白猫”的时间、人事关系到几项经济改革，梳
 
 > he lacked the web of connections and informal relations that Deng had built up over many years.
 
-——原文节选，第 14 章本节，以 “The turning point for China was Hua Guofeng’s power…” 开头的段落。
+——原文节选，第 14 章本节，以 “The turning point for China was Hua Guofeng's power…” 开头的段落。
 
 作者认为，Hua Guofeng 是权力中心的相对新来者，而 Deng Xiaoping 已积累了长期的人际联系。Hua 1971 年才调中央；Deng 在战争时期便与多位高级干部共事，1956 年又开始担任总书记、处理中央日常工作。当时最高职位是 Mao Zedong 担任的党主席，总书记负责书记处工作，不能直接套用今天的职务含义。〔2〕
 
