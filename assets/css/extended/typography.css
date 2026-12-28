@@ -331,6 +331,8 @@ a:hover {
 .md-content hr,
 .post-content hr {
   margin: 2.25em auto;
+  height: 0;
+  background: transparent;
   border: 0;
   border-top: 1px solid var(--imp-border, var(--border));
   max-width: 8rem;
@@ -380,17 +382,85 @@ a:hover {
   text-align: center;
 }
 
+.md-content .table-wrap,
+.post-content .table-wrap {
+  margin: 1.5em 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .md-content table,
 .post-content table {
-  font-size: var(--type-meta);
-  line-height: 1.5;
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-size: var(--type-sm);
+  line-height: 1.55;
+  border-top: 1.5px solid var(--imp-ink, var(--primary));
+  border-bottom: 1.5px solid var(--imp-ink, var(--primary));
+}
+
+.md-content .table-wrap table:has(th:nth-child(4)),
+.post-content .table-wrap table:has(th:nth-child(4)) {
+  min-width: 38rem;
+}
+
+.md-content .table-wrap table:has(th:nth-child(4)) th,
+.md-content .table-wrap table:has(th:nth-child(4)) td:first-child,
+.post-content .table-wrap table:has(th:nth-child(4)) th,
+.post-content .table-wrap table:has(th:nth-child(4)) td:first-child {
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .md-content .table-wrap table:has(th:nth-child(3)):not(:has(th:nth-child(4))) td:first-child,
+  .post-content .table-wrap table:has(th:nth-child(3)):not(:has(th:nth-child(4))) td:first-child {
+    min-width: 8em;
+  }
+}
+
+.md-content table th,
+.md-content table:not(.highlighttable, .highlight table, .gist .highlight) td,
+.post-content table th,
+.post-content table:not(.highlighttable, .highlight table, .gist .highlight) td {
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--imp-border, var(--border));
+  vertical-align: top;
+  text-align: start;
+}
+
+.md-content table th:first-child,
+.md-content table td:first-child,
+.post-content table th:first-child,
+.post-content table td:first-child {
+  padding-inline-start: 0;
+}
+
+.md-content table th:last-child,
+.md-content table td:last-child,
+.post-content table th:last-child,
+.post-content table td:last-child {
+  padding-inline-end: 0;
+}
+
+.md-content table tbody tr:last-child td,
+.post-content table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .md-content th,
 .post-content th {
-  font-family: var(--type-body);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-family: var(--font-ui);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--type-muted);
+  border-bottom-color: var(--imp-ink, var(--primary));
 }
 
 /* ---------- Tags, share, pagination ---------- */
