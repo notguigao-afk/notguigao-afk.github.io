@@ -1,0 +1,5 @@
+{{- /* Two registered watercolor layers for a soft change of lighting. */ -}}
+{{- range $n, $name := . }}
+  {{- $photo := resources.Get (printf "desk/%s.webp" $name) | fingerprint }}
+  <img class="{{ if eq $n 0 }}day{{ else }}night{{ end }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" src="{{ $photo.RelPermalink }}" alt="" decoding="async" draggable="false">
+{{- end }}

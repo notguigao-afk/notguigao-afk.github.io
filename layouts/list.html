@@ -1,26 +1,42 @@
-{{- define "main" }}
-{{- /* Section lists (e.g. /posts/) — same newest-first tab panel as categories */ -}}
-{{- if eq .Kind "section" }}
-  {{- partial "tab_panel_list.html" . }}
-{{- else }}
-  {{- /* Fall back to theme list for other kinds if needed */ -}}
-  {{- $pages := .Pages.ByDate.Reverse -}}
-  <header class="page-header">
-    <h1>{{ .Title }}</h1>
+{{ define "main" }}
+{{- $posts := .RegularPages.ByDate.Reverse -}}
+<section class="sheet archive">
+  <header class="page-head">
+    <div>
+      <h1>{{ if eq .Section "posts" }}全部文章{{ else }}{{ .Title }}{{ end }}</h1>
+      <p aria-live="polite">共 <span id="visible-count">{{ len $posts }}</span> 篇</p>
+    </div>
+    <button class="text-action" data-search aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ink-search"/></svg>搜索</button>
   </header>
-  {{- if $pages }}
-  <ul class="tab-panel__list">
-    {{- range $pages }}
-    <li class="tab-panel__item">
-      <a class="tab-panel__link" href="{{ .RelPermalink }}">
-        <time class="tab-panel__date" datetime="{{ .Date.Format "2006-01-02" }}">
-          {{- .Date.Format "2006年1月2日" -}}
-        </time>
-        <span class="tab-panel__item-title">{{ .Title }}</span>
-      </a>
-    </li>
-    {{- end }}
-  </ul>
-  {{- end }}
-{{- end }}
-{{- end }}
+  <div data-filter="cat" class="filter-bar" role="group" aria-label="按栏目筛选">
+    <button aria-pressed="true" value="">全部</button>
+    {{ range sort hugo.Data.topics "weight" }}
+      <button aria-pressed="false" value="{{ .id }}">{{ .name }}</button>
+    {{ end }}
+  </div>
+  <div class="archive-body">
+    <nav class="archive-jump" aria-label="按月跳转">
+      {{ range $posts.GroupByDate "2006-01" }}
+        <a href="#m-{{ .Key }}">{{ replace .Key "-" "." }}</a>
+      {{ end }}
+    </nav>
+    <div>
+      {{ range $posts.GroupByDate "2006-01" }}
+      <section class="month" id="m-{{ .Key }}" tabindex="-1">
+        <h2 class="index-month">{{ (index .Pages 0).Date.Format "2006 年 1 月" }}</h2>
+        {{ range .Pages }}
+          {{ $r := partialCached "desk_record.html" . .RelPermalink }}
+          <a class="index-row" href="{{ $r.url }}" data-cat="{{ $r.cat }}">
+            <time datetime="{{ $r.date }}">{{ .Date.Format "01.02" }}</time>
+            <strong>{{ $r.title }}</strong>
+            <span class="cat {{ $r.cat }}">{{ $r.label }}</span>
+          </a>
+        {{ end }}
+      </section>
+      {{ end }}
+    </div>
+  </div>
+  <p id="empty-filter" class="empty" hidden>这个栏目还没有文章。</p>
+  <nav class="list-nav" aria-label="归档索引"><a href="{{ "/categories/" | relURL }}">分类</a><a href="{{ "/tags/" | relURL }}">标签</a></nav>
+</section>
+{{ end }}

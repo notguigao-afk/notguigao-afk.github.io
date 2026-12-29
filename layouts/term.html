@@ -1,3 +1,49 @@
-{{- define "main" }}
-{{- partial "tab_panel_list.html" . }}
-{{- end }}
+{{ define "main" }}
+{{- $term := .Data.Term -}}
+{{- $category := eq .Data.Plural "categories" -}}
+{{- $pages := .Pages.ByDate.Reverse -}}
+<section class="sheet {{ if $category }}shelf shelf-{{ $term }}{{ end }}">
+  <header class="chapter{{ if not $category }} tag-page{{ end }}">
+    <div>
+      {{ if not $category }}<a class="text-action" href="{{ "/tags/" | relURL }}">标签</a>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ $description := .Description }}
+      {{ if $category }}{{ range where hugo.Data.topics "id" $term }}{{ $description = .description }}{{ end }}{{ end }}
+      {{ with $description }}<p>{{ . }}</p>{{ end }}
+      <a class="text-action" href="{{ "/posts/" | relURL }}"><svg class="icon" aria-hidden="true"><use href="#ink-books"/></svg>全部文章</a>
+    </div>
+    {{ if $category }}
+      {{ with resources.Get (printf "desk/%s.webp" $term) }}
+        <div class="plate"><img src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""></div>
+      {{ end }}
+    {{ end }}
+  </header>
+  {{ if and $category (eq $term "gleanings") }}
+    <div data-filter="kind" class="filter-bar" role="group" aria-label="按内容筛选">
+      <button aria-pressed="true" value="">全部</button>
+      <button aria-pressed="false" value="notes">笔记</button>
+      <button aria-pressed="false" value="dialogue">对谈</button>
+      <button aria-pressed="false" value="poem excerpt epigraph">诗文与摘录</button>
+      <span class="filter-count" aria-live="polite"><span id="visible-count">{{ len $pages }}</span> 篇</span>
+    </div>
+    <p id="empty-filter" class="empty" hidden>还没捡到这一类。</p>
+  {{ end }}
+  {{ if and $category (eq $term "moments") }}
+    {{ range $pages }}
+      <article class="moment">
+        {{ if not .Params.hideDate }}
+          <time class="leaf" datetime="{{ .Date.Format "2006-01-02" }}"><span>{{ .Date.Format "2006.01" }}</span><b>{{ .Date.Format "02" }}</b><small>{{ index (slice "周日" "周一" "周二" "周三" "周四" "周五" "周六") (int .Date.Weekday) }}</small></time>
+        {{ end }}
+        <div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <div class="prose">{{ .Content }}</div>
+          {{ partial "post_annotation.html" . }}
+        </div>
+      </article>
+    {{ end }}
+  {{ else }}
+    {{ range $pages }}{{ partial "desk_entry.html" (dict "page" . "home" false) }}{{ end }}
+  {{ end }}
+  {{ if not $pages }}<p class="empty">还没写到这里。慢慢来。</p>{{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,14 @@
+{{- $home := .home -}}
+{{- with .page -}}
+{{- $r := partialCached "desk_record.html" . .RelPermalink -}}
+{{- $kind := partial "desk_kind.html" . -}}
+<article class="entry" data-kind="{{ $kind }}" data-cat="{{ $r.cat }}">
+  <div class="meta">
+    <time datetime="{{ $r.date }}">{{ .Date.Format "2006.01.02" }}</time>
+    <span class="cat {{ $r.cat }}">{{ $r.label }}</span>
+  </div>
+  {{ if $home }}<h3><a href="{{ $r.url }}">{{ $r.title }}</a></h3>
+  {{ else }}<h2><a href="{{ $r.url }}">{{ $r.title }}</a></h2>{{ end }}
+  {{ with $r.summary }}<p>{{ . }}</p>{{ end }}
+</article>
+{{- end -}}

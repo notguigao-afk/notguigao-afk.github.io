@@ -2,10 +2,12 @@
 """Build-output invariants for /dev/null. Run from repo root after `hugo`."""
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tomllib
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -128,7 +130,7 @@ def check_wayfinding() -> None:
     about = public_html("about/index.html")
     for slug in ("essays", "gleanings", "moments"):
         if f"/categories/{slug}/" not in home:
-            fail(f"sidebar must link to /categories/{slug}/")
+            fail(f"navigation must link to /categories/{slug}/")
     if "LMArena" in about or "Elo" in about:
         fail("about colophon must not include LMArena/Elo ranking")
     match = re.search(r'<ul class="about-map">(.*?)</ul>', about, re.S)
@@ -181,6 +183,55 @@ def check_annotations() -> None:
                 fail(f"annotation text/signature missing from {slug}")
 
 
+def check_discovery() -> None:
+    home = public_html("index.html")
+    match = re.search(r'data-index="(/desk/library\.[a-f0-9]+\.json)"', home)
+    if not match:
+        fail("home missing fingerprinted search index")
+        return
+    rows = json.loads(public_html(match[1].lstrip("/")))
+    archive = public_html("posts/index.html")
+    links = re.findall(r'class="index-row" href="([^"]+)"', archive)
+    urls = [row["url"] for row in rows]
+    if urls != links or len(set(urls)) != len(urls):
+        fail("search index must match the archive once per post, newest first")
+    latest = re.findall(r'<h3><a href="([^"]+)"', home)
+    if latest != urls[:6]:
+        fail("home must show the six most recent articles")
+    for row in rows:
+        url = row["url"]
+        if not all(row.get(k) for k in ("text", "title", "note", "by", "label")):
+            fail(f"incomplete search record: {url}")
+        page = public_html(unquote(url.lstrip("/")) + "index.html")
+        if f'href="/categories/{row["cat"]}/" aria-current="location"' not in page:
+            fail(f"reader does not highlight its category: {url}")
+        if match[0] not in page or 'id="finder"' not in page:
+            fail(f"reader missing global search: {url}")
+        ids = set(re.findall(r' id="([^"]+)"', page))
+        for toc in re.findall(r'<details class="contents">(.*?)</details>', page, re.S):
+            for anchor in re.findall(r'href="#([^"]+)"', toc):
+                if unquote(anchor) not in ids:
+                    fail(f"missing section target: {url}#{anchor}")
+
+
+def check_paintings() -> None:
+    for url, layers in {
+        "index.html": ("day", "night"),
+        "about/index.html": ("room", "room-night"),
+        "categories/essays/index.html": ("essays",),
+        "categories/gleanings/index.html": ("gleanings",),
+        "categories/moments/index.html": ("moments",),
+        "404.html": ("lost",),
+    }.items():
+        page = public_html(url)
+        for layer in layers:
+            src = re.search(rf'src="/(desk/{layer}\.[a-f0-9]+\.webp)"', page)
+            if not src or not (PUBLIC / src[1]).is_file():
+                fail(f"missing {layer} illustration on {url}")
+        if len(layers) == 2 and ('id="lamp"' not in page or 'data-fish' not in page):
+            fail(f"interactive lamp or black hole missing on {url}")
+
+
 CHECKS = [
     check_dark_token_bridge,
     check_skip_link,
@@ -191,6 +242,8 @@ CHECKS = [
     check_wayfinding,
     check_polish,
     check_annotations,
+    check_discovery,
+    check_paintings,
 ]
 
 

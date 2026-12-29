@@ -1,0 +1,12 @@
+{{- /* Use the actual IDs emitted by Goldmark, including duplicate-heading suffixes. */ -}}
+{{- $sections := findRESubmatch `<h2 id="([^"]+)">([^\n]+?)</h2>(?:\s*<p><strong>问</strong>：([^<\n]+))?` .Content -}}
+{{ if ge (len $sections) 3 }}
+<details class="contents">
+  <summary>本文目录 · {{ len $sections }} 节</summary>
+  <nav aria-label="文章目录">
+    {{ range $sections }}
+      <a href="#{{ index . 1 | htmlUnescape }}">{{ index . 2 | plainify | htmlUnescape }}{{ with index . 3 }}　{{ . | htmlUnescape | truncate 32 }}{{ end }}</a>
+    {{ end }}
+  </nav>
+</details>
+{{ end }}

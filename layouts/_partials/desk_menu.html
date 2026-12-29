@@ -1,0 +1,9 @@
+{{- $current := .RelPermalink -}}
+{{- $section := "" -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- range first 1 (.GetTerms "categories") }}{{ $section = .RelPermalink }}{{ end -}}
+{{- end -}}
+{{- range site.Menus.main }}
+  {{- $url := .URL | relLangURL }}
+  <a href="{{ $url }}"{{ if eq $current $url }} aria-current="page"{{ else if eq $section $url }} aria-current="location"{{ end }}>{{ .Name }}</a>
+{{- end }}

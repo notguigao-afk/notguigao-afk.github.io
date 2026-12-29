@@ -1,0 +1,15 @@
+{{- /* One representation for the HTML list, note and lazy search index. */ -}}
+{{- $cat := "" -}}
+{{- $label := "文章" -}}
+{{- range first 1 (.GetTerms "categories") -}}
+  {{- $cat = .Data.Term -}}
+  {{- $label = .LinkTitle -}}
+{{- end -}}
+{{- $note := index hugo.Data.annotations.posts .File.ContentBaseName | default dict -}}
+{{- $author := index hugo.Data.annotations.authors ($note.author | default "") | default dict -}}
+{{- $sign := "" -}}
+{{- with $note.text -}}
+  {{- $sign = printf "%s ／ %s · %s" $author.name $author.model $author.effort -}}
+{{- end -}}
+{{- $summary := .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 112 -}}
+{{- return (dict "url" .RelPermalink "title" .Title "date" (.Date.Format "2006-01-02") "summary" $summary "cat" $cat "label" $label "note" ($note.text | default "") "by" $sign) -}}

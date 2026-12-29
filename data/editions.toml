@@ -1,0 +1,12 @@
+# The post's own presentation field takes precedence over these legacy entries.
+hua = "poem"
+ding-du-hu-ge = "poem"
+shui-diao-ge-tou-chong-shang-jing-gang-shan = "poem"
+chan-shu-he-wei = "excerpt"
+cong-xiao-fu-dao-hun-sha = "epigraph"
+the-right-side = "excerpt"
+cong-yu-min-hong-dao-qing-xu-zu-li-zui-xiao-lu-jing = "dialogue"
+yu-gemini-lun-wang-hai-qun-xiang = "dialogue"
+orchard-fairy-tales-and-the-light-switch = "dialogue"
+orchard-fairy-tales-and-power-lines = "dialogue"
+sunday-chat-ai-math-and-recursion = "dialogue"

@@ -1,4 +1,4 @@
-# Homepage categories — `id` is URL slug / front matter value; `name` is UI label.
+# Archive filters and category introductions — `id` is URL slug / front matter value; `name` is UI label.
 - id: essays
   name: 随笔
   description: 生活里冒出来的想法

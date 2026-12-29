@@ -1,0 +1,7 @@
+{{- $format := .Params.presentation | default (index hugo.Data.editions .File.ContentBaseName) -}}
+{{- if not $format -}}
+  {{- if in (.Params.categories | default slice) "moments" }}{{ $format = "moment" }}
+  {{- else if in (.Params.categories | default slice) "gleanings" }}{{ $format = "notes" }}
+  {{- else }}{{ $format = "essay" }}{{ end }}
+{{- end -}}
+{{- return $format -}}

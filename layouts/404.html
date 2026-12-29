@@ -1,13 +1,15 @@
-{{- define "main" }}
-<article class="tab-panel tab-panel--missing">
-  <header class="tab-panel__header">
-    <h1 class="tab-panel__title">没有这一页</h1>
-    <p class="tab-panel__lede">链接可能写错了，或文章已经挪走。</p>
-  </header>
-  <p class="missing-actions">
-    <a href="{{ "/" | relURL }}">回首页</a>
-    <a href="{{ "/categories/essays/" | relURL }}">随笔</a>
-    <a href="{{ "/about/" | relURL }}">关于</a>
-  </p>
-</article>
-{{- end }}
+{{ define "main" }}
+<section class="missing">
+  <div class="plate">
+    {{ with resources.Get "desk/lost.webp" }}<img src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="一张手稿正被桌角的黑洞吞掉">{{ end }}
+    <button class="spot hole" data-fish aria-haspopup="dialog" aria-label="从桌角的黑洞捞一篇"><span class="tip">捞一篇</span></button>
+  </div>
+  <h1>没有这一页</h1>
+  <p>这篇倒是真的被吞掉了。</p>
+  <nav aria-label="找其他文章">
+    <a class="text-action" href="{{ "/" | relURL }}">回首页</a>
+    <button class="cta" data-fish aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ink-dice"/></svg>捞一篇</button>
+    <a class="text-action" href="{{ "/categories/essays/" | relURL }}">随笔</a>
+  </nav>
+</section>
+{{ end }}

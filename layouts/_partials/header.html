@@ -1,37 +1,12 @@
-<header class="header site-header">
-  <div class="site-masthead">
-      <div class="logo site-header__brand">
-        {{- $label_text := (site.Params.label.text | default site.Title) }}
-        {{- if site.Title }}
-        <a class="site-header__brand-link" href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
-          {{- $label_text -}}
-        </a>
-        {{- end }}
-
-        {{- if not site.Params.disableThemeToggle }}
-        <div class="logo-switches">
-          <button id="theme-toggle" class="theme-toggle" accesskey="t" title="切换主题 (Alt + T)" aria-label="切换主题">
-            <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </button>
-        </div>
-        {{- end }}
-      </div>
-
-    <p class="site-edition"><span class="site-edition__kind">个人记录</span><span class="site-edition__dot" aria-hidden="true">·</span><span class="site-edition__cadence">不定期更新</span></p>
+<header class="head frame">
+  <a href="{{ "/" | relURL }}" accesskey="h" class="brand site-header__brand-link" aria-label="{{ site.Title }} 首页"><svg class="symbol" aria-hidden="true"><use href="#ink-orbit"/></svg>{{ site.Title }}</a>
+  <nav class="nav" aria-label="主导航">
+    {{ partial "desk_menu.html" . }}
+  </nav>
+  <div class="tools">
+    <button id="search-button" aria-label="搜索文章" title="搜索文章 ( / )" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ink-search"/></svg></button>
+    <button id="theme-toggle" aria-label="切换到夜晚" title="切换主题 (Alt + T)" accesskey="t">
+      <svg class="icon moon" aria-hidden="true"><use href="#ink-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#ink-sun"/></svg>
+    </button>
   </div>
 </header>

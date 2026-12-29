@@ -1,68 +1,44 @@
-{{- define "main" }}
-{{- if eq .Section "about" | or (eq .File.ContentBaseName "about") | or (eq .Title "关于") }}
-<article class="tab-panel tab-panel--about">
-  <div class="about-shell">
-    <h1 class="about-title">关于这里</h1>
-    <div class="about-prose post-content md-content">
-      {{ .Content }}
+{{ define "main" }}
+{{ if eq .File.ContentBaseName "about" }}
+<article class="about-page">
+  <h1>关于这里</h1>
+  <figure class="room" aria-label="窗边书房全景，唱机旁摆着三张唱片，桌角的黑洞正在吞一张稿纸。">
+    <div class="art" aria-hidden="true">
+      {{ partial "desk_painting.html" (slice "room" "room-night") }}
     </div>
-  </div>
+    {{ partial "desk_spots.html" . }}
+  </figure>
+  <div class="about">{{ .Content }}</div>
 </article>
-{{- else if in (.Params.categories | default slice) "moments" }}
-<article class="post-single site-prose site-prose--moments">
-  <header class="post-header moments-header">
-    <p class="moments-eyebrow">
-      <a href="{{ "/categories/moments/" | relURL }}">不想上班</a>
-    </p>
-    {{- if not .Params.hideDate }}
-    <time class="moments-date" datetime="{{ .Date.Format "2006-01-02" }}">
-      {{- .Date.Format "2006年1月2日" -}}
-    </time>
-    {{- end }}
-    <h1 class="post-title">{{ .Title }}</h1>
-  </header>
-  <div class="post-content md-content moments-body">
-    {{ .Content }}
+{{ else }}
+{{ $kind := partial "desk_kind.html" . }}
+{{ $body := .Content }}
+{{ if eq $kind "dialogue" }}
+  {{ $body = $body | replaceRE `<p><strong>((?:问|我|人|用户)[:：]?)</strong>` `<p class="question"><strong>$1</strong>` | replaceRE `<p><strong>((?:答|机|Claude|ChatGPT|Gemini[^<]{0,6})[:：]?)</strong>` `<p class="answer"><strong>$1</strong>` }}
+{{ end }}
+<article class="reader site-prose reading-{{ $kind }}">
+  <div class="readtools">
+    {{ range first 1 (.GetTerms "categories") }}
+      <a class="text-action" href="{{ .RelPermalink }}"><svg class="icon" aria-hidden="true"><use href="#ink-books"/></svg>{{ .LinkTitle }}</a>
+    {{ end }}
+    <button class="text-action" aria-haspopup="dialog" data-fish><svg class="icon" aria-hidden="true"><use href="#ink-dice"/></svg>捞一篇</button>
   </div>
-  {{- partial "post_annotation.html" . }}
-  <footer class="post-footer moments-footer">
-    <a class="moments-back" href="{{ "/categories/moments/" | relURL }}">← 不想上班</a>
-  </footer>
+  <h1>{{ .Title }}</h1>
+  {{ if not (or .Params.hideDate (.Param "hideMeta")) }}
+    <div class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format site.Params.DateFormat }}</time></div>
+  {{ end }}
+  {{ partial "reader_contents.html" . }}
+  <div class="prose">{{ if .Param "disableAnchoredHeadings" }}{{ $body | safeHTML }}{{ else }}{{ partial "anchored_headings.html" ($body | safeHTML) }}{{ end }}</div>
+  {{ if eq .Section "posts" }}
+    {{ partial "post_annotation.html" . }}
+    <footer class="reader-end">
+      {{ with .GetTerms "tags" }}
+        <nav class="keywords" aria-label="本文标签">{{ range . }}<a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a>{{ end }}</nav>
+      {{ end }}
+      {{ partial "post_nav_links.html" . }}
+      {{ if and site.Params.ShowShareButtons (ne .Params.disableShare true) }}{{ partial "share_icons.html" . }}{{ end }}
+    </footer>
+  {{ end }}
 </article>
-{{- else }}
-<article class="post-single site-prose{{ if eq .Params.presentation "epigraph" }} site-prose--epigraph{{ end }}">
-  <header class="post-header">
-    {{- range first 1 (.GetTerms "categories") }}
-    <a class="post-back" href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>
-    {{- end }}
-    <h1 class="post-title">{{ .Title }}</h1>
-    {{- if not (.Param "hideMeta") }}
-    <div class="post-meta">
-      {{- partial "post_meta.html" . -}}
-    </div>
-    {{- end }}
-  </header>
-  <div class="post-content md-content">
-    {{- if not (.Param "disableAnchoredHeadings") }}
-      {{- partial "anchored_headings.html" .Content -}}
-    {{- else }}
-      {{ .Content }}
-    {{- end }}
-  </div>
-  {{- partial "post_annotation.html" . }}
-  <footer class="post-footer">
-    {{- partial "post_nav_links.html" . }}
-    {{- if (and site.Params.ShowShareButtons (ne .Params.disableShare true)) }}
-      {{- partial "share_icons.html" . -}}
-    {{- end }}
-    {{- if (.Param "tags") }}
-    <ul class="post-tags">
-      {{- range ($.GetTerms "tags") }}
-      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
-      {{- end }}
-    </ul>
-    {{- end }}
-  </footer>
-</article>
-{{- end }}
-{{- end }}
+{{ end }}
+{{ end }}

@@ -1,0 +1,18 @@
+<section class="hero" aria-labelledby="motto">
+  <div class="frame spread">
+    <div class="opening">
+      <h1 id="motto">{{ if eq site.Params.journal.tagline "记下生活，也留下学过的。" }}记下生活，<span class="second">也留下<span class="brush">学过的<svg viewBox="0 0 160 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9Q65-4 156 5l-5 2 8 1-7 1 4 1-8 .5 2 1Q82 7 6 16l3-2-8-.2 3-1L0 11Z"/><path d="M36 16q54-9 110-3l-6 1q-39-3-104 3Z"/></svg></span>。</span>{{ else }}{{ site.Params.journal.tagline | default site.Title }}{{ end }}</h1>
+      <div class="opener">
+        <p>往黑洞里扔了 <b>{{ . }}</b> 篇，居然都还在。</p>
+        <button class="cta" data-fish aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ink-dice"/></svg>捞一篇</button>
+      </div>
+    </div>
+    <figure class="scene" aria-label="窗边的水彩书桌。台灯可以切换昼夜，桌角的黑洞里能捞到文章。">
+      <div class="art" aria-hidden="true">
+        {{ partial "desk_painting.html" (slice "day" "night") }}
+        <svg class="steam" aria-hidden="true" viewBox="0 0 42 63"><path d="M14 59C33 43-3 36 18 16"/><path d="M27 52C45 37 10 26 30 4"/></svg>
+      </div>
+      {{ partial "desk_spots.html" . }}
+    </figure>
+  </div>
+</section>

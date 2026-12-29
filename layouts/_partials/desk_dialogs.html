@@ -1,0 +1,23 @@
+<dialog id="catch-dialog" aria-labelledby="catch-label">
+  <div class="modal-bar">
+    <h2 id="catch-label"><svg class="symbol" aria-hidden="true"><use href="#ink-orbit"/></svg>从黑洞里捞到</h2>
+    <button class="ghost" data-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#ink-close"/></svg></button>
+  </div>
+  <div id="caught" aria-live="polite" aria-atomic="true"></div>
+  <div class="actions">
+    <button class="text-action" id="again"><svg class="icon" aria-hidden="true"><use href="#ink-dice"/></svg>再捞一篇</button>
+    <a class="cta" id="open-catch" href="{{ "/posts/" | relURL }}" autofocus>读全文</a>
+  </div>
+</dialog>
+<dialog id="finder" aria-labelledby="find-title">
+  <div class="modal-bar">
+    <h2 id="find-title">搜索文章</h2>
+    <button class="ghost" data-close aria-label="关闭搜索"><svg class="icon" aria-hidden="true"><use href="#ink-close"/></svg></button>
+  </div>
+  <label class="search-field">
+    <svg class="icon" aria-hidden="true"><use href="#ink-search"/></svg>
+    <input id="query" type="search" inputmode="search" placeholder="搜标题、正文或 AI 边批" aria-label="搜索标题、正文或 AI 边批" autocomplete="off" autofocus>
+  </label>
+  <div id="find-count" role="status"></div>
+  <div id="results"></div>
+</dialog>

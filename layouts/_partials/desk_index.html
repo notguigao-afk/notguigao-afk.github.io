@@ -1,0 +1,8 @@
+{{- $entries := slice -}}
+{{- range (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+  {{- if not .Draft -}}
+    {{- $row := partialCached "desk_record.html" . .RelPermalink -}}
+    {{- $entries = $entries | append (merge $row (dict "text" (.Plain | replaceRE "\\s+" " "))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (resources.FromString "desk/library.json" ($entries | jsonify) | fingerprint) -}}

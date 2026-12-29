@@ -1,5 +1,36 @@
-{{- define "main" }}
-<div class="home-landing">
-  {{- partial "home_recent.html" . }}
+{{ define "main" }}
+{{ $articles := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ partial "desk_hero.html" (len $articles) }}
+<div class="desk-grid frame">
+  <section class="recent" aria-labelledby="recent-title">
+    <div class="first">
+      <div class="section-line">
+        <h2 id="recent-title"><svg class="icon" aria-hidden="true"><use href="#ink-pen"/></svg>最近写下的</h2>
+        <a class="text-action" href="{{ "/posts/" | relURL }}"><svg class="icon" aria-hidden="true"><use href="#ink-books"/></svg>全部文章</a>
+      </div>
+      {{ range first 2 $articles }}{{ partial "desk_entry.html" (dict "page" . "home" true) }}{{ else }}<p class="empty">还没写到这里。慢慢来。</p>{{ end }}
+    </div>
+    <div class="more">{{ range first 4 (after 2 $articles) }}{{ partial "desk_entry.html" (dict "page" . "home" true) }}{{ end }}</div>
+    <div class="tail"><a class="text-action" href="{{ "/posts/" | relURL }}">翻看全部文章</a></div>
+  </section>
+  {{ $pick := site.GetPage "/posts/shang-ban-de-hao-chu" | default (index $articles 0) }}
+  {{ with $pick }}
+    {{ $r := partialCached "desk_record.html" . .RelPermalink }}
+    {{ with $r.note }}
+      <aside class="margin" aria-labelledby="memo-title">
+        <div class="memo">
+          <div class="memo-bar">
+            <h2 id="memo-title"><svg class="icon" aria-hidden="true"><use href="#ink-twinkle"/></svg>AI 边批</h2>
+            <button class="ghost" id="another" title="换一条边批" aria-label="换一条边批"><svg class="icon" aria-hidden="true"><use href="#ink-next"/></svg></button>
+          </div>
+          <div id="slip" aria-live="polite" aria-atomic="true">
+            <blockquote>{{ . }}</blockquote>
+            <p class="by">— {{ $r.by }}</p>
+            <div class="memo-source"><a href="{{ $r.url }}">读原文《{{ $r.title }}》</a></div>
+          </div>
+        </div>
+      </aside>
+    {{ end }}
+  {{ end }}
 </div>
-{{- end }}
+{{ end }}

@@ -1,23 +1,23 @@
 # Brand notes — `/dev/null`
 
-A private journal: conversational prose, reflective essays, technical curiosity,
-and occasional deadpan humor. This design supersedes the earlier green/serif
-and impressionist directions.
+A personal journal with conversational prose, reflective essays, technical
+curiosity and occasional deadpan humor. The same waterfront study appears
+on the home and About pages, in daylight and after dark.
 
 ## Palette and typography
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Paper | `#ffffff` | `#201e1b` |
-| Secondary surface | `#f0ece5` | `#29251f` |
-| Ink | `#000000` | `#e8e3d9` |
-| Secondary ink | `#746b63` | `#b7ada2` |
-| Accent | `#934c42` | `#d89e8e` |
-| Rule | `#dcd6cd` | `#494039` |
+| Paper | `#fcf9f2` | `#191d28` |
+| Secondary surface | `#fffdf8` | `#222633` |
+| Ink | `#312a28` | `#f4e8d5` |
+| Secondary ink | `#675d56` | `#d5cbbf` |
+| Accent | `#704f69` | `#dfb5d3` |
+| Rule | `#ded6c8` | `#41424a` |
 
 Reading typography retains the serif character and scale of the Pages manuscript,
 with a cross-platform font update on 2026-10-23 after Android rendering feedback.
-Noto Serif SC is the primary face for both Chinese and Latin reading text; Noto
+Noto Serif SC is the primary face for both Chinese and Latin reading text. Noto
 Sans SC is the UI face. Both are self-hosted variable WOFF2 fonts in `static/fonts/`,
 with their original Unicode subsets declared in `assets/css/extended/fonts.css`.
 The browser downloads only the subsets needed for the page. Do not reintroduce
@@ -26,8 +26,8 @@ See `static/fonts/README.md` for sources and the SIL Open Font License files.
 
 Web body is 16px (12pt), title 32px (24pt), explicit body line height 1.65,
 paragraph gap 1em, maximum reading width 40rem. Regular text uses real weight 400
-and headings/emphasis real weight 700; the serif font supports 400–700 and UI font
-400–600. Multiline article titles use line height 1.35. The short epigraph keeps
+and headings/emphasis real weight 700. The serif font supports 400–700 and UI font
+400–600. Multiline article titles use line height 1.42 to 1.45. The short epigraph keeps
 its intentional 1.55 rhythm. Font rasterization can still differ across systems.
 The original inline italics, bold statements, and italic closing paragraphs in Crush
 must survive import. Do not replace author emphasis with invented blockquotes.
@@ -44,14 +44,33 @@ auto-dark media rule. The existing `--imp-*` variable names remain stable.
 
 ## Layout
 
-- A single masthead, followed by an 11rem contents column and a reading column.
-- The 64rem overall frame includes the gutter between the two columns.
-- At less than 800px, navigation becomes one row and content becomes one column.
-- Homepage opens directly with the newest post, then five earlier entries.
-- The author's prose is unchanged. Dates and entries are generated from Hugo content.
-- Moments show their complete text; long articles have a category return link.
-- Warm dark mode, visible keyboard focus, reduced-motion support, and a functional
-  skip link are required. No ornamental entrance animations or heavy cards.
+- Keep one header with the five main links, search and theme controls. The
+  header breaks into two rows on narrow screens. The desktop frame is 69rem.
+- The desk opens the home page. A taped note sits alongside the six latest
+  posts. On smaller screens the note follows the second post.
+- Both desk paintings use the same pair of buttons. The lamp changes the
+  lighting and the black hole draws a random post. Adjust the percentage
+  positions in `tab-panels.css` when changing the composition. The WebP files
+  in `assets/desk/` are fingerprinted by Hugo.
+- The three categories have individual illustrations. Moments show the
+  complete post and a signed annotation by a calendar leaf. Gleanings can be
+  filtered by format. The full archive groups posts by month and category.
+- Keep 44px controls, visible keyboard focus, the skip link and reduced motion.
+  All reading and navigation links work as ordinary HTML without JavaScript.
+
+## Reading and discovery
+
+For new posts use the front matter field `presentation` to set the reading
+style where needed. Supported values are `essay`, `notes`, `moment`, `dialogue`,
+`poem`, `excerpt` and `epigraph`. The override table in `data/editions.toml`
+covers earlier posts by filename. Otherwise the category determines the style.
+An article with three or more second-level headings gets a collapsible
+table of contents linked to the actual heading IDs.
+
+Hugo builds a local, fingerprinted search index from published posts.
+Search (the slash key), random reading and changing the margin note share a
+single request, made on first use. Search covers titles, dates, categories,
+the author's prose and signed notes. Query text stays in the browser.
 
 ## AI marginalia
 
@@ -79,7 +98,8 @@ When adding a post:
 
 Run `hugo --cacheDir /tmp/my-blog-hugo-cache`, then
 `python3 scripts/ux_invariants.py` (Python 3.11+). The checks cover navigation,
-accessibility basics, taxonomy names, and complete signed annotations on all posts.
+accessibility basics, paintings, search and archive parity, section links,
+taxonomy names and complete signed annotations on all posts.
 Preview desktop/mobile widths, both themes, and article/annotation boundaries.
 After preview and verification, stop any background preview servers or watchers
 started for the task. Leave independently started user processes alone.
