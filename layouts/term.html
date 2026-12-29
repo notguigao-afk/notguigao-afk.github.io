@@ -9,12 +9,17 @@
       <h1>{{ .Title }}</h1>
       {{ $description := .Description }}
       {{ if $category }}{{ range where hugo.Data.topics "id" $term }}{{ $description = .description }}{{ end }}{{ end }}
-      {{ with $description }}<p>{{ . }}</p>{{ end }}
+      {{ with $description }}
+        {{/* Keep short clauses together when the illustration narrows the text column. */}}
+        <p>{{ range findRE `[^、。]*[、。]|[^、。]+$` . }}<span>{{ . }}</span>{{ end }}</p>
+      {{ end }}
       <a class="text-action" href="{{ "/posts/" | relURL }}"><svg class="icon" aria-hidden="true"><use href="#ink-books"/></svg>全部文章</a>
     </div>
     {{ if $category }}
       {{ with resources.Get (printf "desk/%s.webp" $term) }}
-        <div class="plate"><img src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt=""></div>
+        <div class="chapter-art art" aria-hidden="true">
+          {{ partial "desk_painting.html" (slice $term (printf "%s-night" $term)) }}
+        </div>
       {{ end }}
     {{ end }}
   </header>

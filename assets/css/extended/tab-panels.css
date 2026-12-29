@@ -121,8 +121,14 @@ time {font-variant-numeric:tabular-nums}
 .chapter {display:grid;grid-template-columns:1fr 46%;align-items:center;gap:1rem;
   margin-bottom:.15rem;padding-bottom:1.2rem;border-bottom:var(--rule)}
 .chapter h1 {margin-bottom:.65rem}
-.chapter p {color:var(--sub);line-height:1.9;margin-bottom:.65rem}
+.chapter p {color:var(--sub);line-height:1.9;margin-bottom:.65rem;text-wrap:balance}
+.chapter p span {display:inline-block;max-width:100%}
 .chapter.tag-page {display:block}
+.chapter-art {display:grid;min-width:0}
+.chapter-art img {grid-area:1 / 1;width:100%;height:auto;
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent),linear-gradient(transparent,#000 10%,#000 90%,transparent);
+  mask-composite:intersect}
+.chapter-art .day {mix-blend-mode:multiply}
 .plate {position:relative}
 .plate img {width:100%;height:auto}
 html:root[data-theme="light"] .plate img,html:root[data-theme="auto"] .plate img {
@@ -174,10 +180,12 @@ html:root[data-theme="dark"] .plate::after {content:"";position:absolute;top:-1.
 .terms small {white-space:nowrap;color:var(--muted);font:.86rem var(--ui)}
 
 /* About the room */
-.about-page {max-width:55rem;margin:auto;padding-top:clamp(1.25rem,4vw,3rem)}
-.about-page h1 {text-align:center;margin-bottom:1.5rem}
+.about-page {max-width:55rem;margin:auto;padding-top:clamp(1.25rem,10vh - 3rem,3rem)}
+.about-page h1 {text-align:center;margin-bottom:1rem}
 .about {margin:auto}
-.room {position:relative;aspect-ratio:1672/941;margin:0 auto 2rem}
+/* Scale the full painting and its two hotspots together on shorter screens. */
+.room {position:relative;aspect-ratio:1672/941;max-width:clamp(30rem,98vh,55rem);
+  margin:0 auto clamp(1.25rem,3vh,2rem)}
 .room .lamp {left:79%;top:30%;width:11%;height:17%}
 .room .hole {left:78%;top:57.5%;width:11%;height:9%}
 .room .hole .tip {left:auto;right:102%;bottom:25%}

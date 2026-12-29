@@ -195,7 +195,6 @@ html[data-click] dialog[open],html[data-click] .float-in {animation:paper 210ms 
   .chapter h1 {font-size:1.7rem;margin:0 0 .35rem}
   .chapter p {font-size:.94rem;margin-bottom:.24rem;line-height:1.7}
   .chapter .text-action {font-size:.875rem}
-  html:root[data-theme="dark"] .chapter .plate {margin:0;border-width:.27rem}
   html:root[data-theme="dark"] .plate::after {height:1rem;top:-.7rem}
   .shelf-gleanings .entry {display:block}
   .shelf-gleanings .entry .meta {margin-bottom:.48rem}
@@ -211,7 +210,8 @@ html[data-click] dialog[open],html[data-click] .float-in {animation:paper 210ms 
   .archive-jump {position:static;flex-direction:row;flex-wrap:wrap;gap:0 .6rem;padding-top:0;max-height:none}
   .archive-jump a {font-size:.83rem}
   .index-month {padding-top:1.3rem}
-  .room {width:109%;margin:0 -4.5% 1.4rem}
+  .about-page {padding-top:1.25rem}
+  .room {width:109%;max-width:none;margin:0 -4.5% 1.4rem}
   .room .hole::before {inset:24% 0}
   .about-page h1 {font-size:1.7rem;margin-bottom:1rem}
   .about-lead {font-size:1.12rem}

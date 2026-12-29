@@ -274,7 +274,7 @@
     if (e.target.closest('a')) $('.contents').open = false;
   });
   if (document.body.hasAttribute('data-copy') && navigator.clipboard) {
-    $('.prose pre > code').forEach(code => {
+    $$('.prose pre > code').forEach(code => {
       const copy = node('button', '复制', 'copy-snippet');
       copy.addEventListener('click', async () => {
         try {

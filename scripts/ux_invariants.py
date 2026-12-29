@@ -218,9 +218,9 @@ def check_paintings() -> None:
     for url, layers in {
         "index.html": ("day", "night"),
         "about/index.html": ("room", "room-night"),
-        "categories/essays/index.html": ("essays",),
-        "categories/gleanings/index.html": ("gleanings",),
-        "categories/moments/index.html": ("moments",),
+        "categories/essays/index.html": ("essays", "essays-night"),
+        "categories/gleanings/index.html": ("gleanings", "gleanings-night"),
+        "categories/moments/index.html": ("moments", "moments-night"),
         "404.html": ("lost",),
     }.items():
         page = public_html(url)
@@ -228,7 +228,9 @@ def check_paintings() -> None:
             src = re.search(rf'src="/(desk/{layer}\.[a-f0-9]+\.webp)"', page)
             if not src or not (PUBLIC / src[1]).is_file():
                 fail(f"missing {layer} illustration on {url}")
-        if len(layers) == 2 and ('id="lamp"' not in page or 'data-fish' not in page):
+        if len(layers) == 2 and ('class="day"' not in page or 'class="night"' not in page):
+            fail(f"missing day/night layers on {url}")
+        if url in ("index.html", "about/index.html") and ('id="lamp"' not in page or 'data-fish' not in page):
             fail(f"interactive lamp or black hole missing on {url}")
 
 
