@@ -155,6 +155,7 @@ body:has(.home-landing) .main {
 }
 .about-prose .about-pause {
   margin: 0 0 2.75rem;
+  max-width: 36em;
   color: var(--imp-ink-muted);
 }
 .about-prose .about-map-label {
