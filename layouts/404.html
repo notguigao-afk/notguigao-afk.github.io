@@ -1,5 +1,9 @@
 {{ define "main" }}
 <section class="missing">
+  <div class="proof-only proof-missing-stamp" aria-hidden="true">
+    <span>ERR 404 · /dev/null</span>
+    <strong>0 BYTES READ · EOF</strong>
+  </div>
   <div class="plate">
     {{ with resources.Get "desk/lost.webp" }}<img src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="一张手稿正被桌角的黑洞吞掉">{{ end }}
     <button class="spot hole" data-fish aria-haspopup="dialog" aria-label="从桌角的黑洞捞一篇"><span class="tip">捞一篇</span></button>

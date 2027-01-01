@@ -1,11 +1,60 @@
 {{ define "main" }}
 {{ $articles := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-{{ partial "desk_hero.html" (len $articles) }}
+{{ $total := len $articles }}
+{{ $latestDate := "" }}{{ $oldestYear := "" }}{{ $latestYear := "" }}
+{{ if gt $total 0 }}
+  {{ $latestDate = (index $articles 0).Date.Format "2006.01.02" }}
+  {{ $latestYear = (index $articles 0).Date.Format "2006" }}
+  {{ $oldestYear = (index $articles (sub $total 1)).Date.Format "2006" }}
+{{ end }}
+{{ partial "desk_hero.html" $total }}
+<section class="proof-only proof-masthead frame" aria-label="刊头与档案抽检">
+  <div class="proof-folio-bar">
+    <span><em class="folio-opt">NULL DEVICE · </em>crw-rw-rw- 1, 3</span>
+    <span class="folio-vol">VOL. {{ $oldestYear }}{{ if ne $oldestYear $latestYear }}–{{ $latestYear }}{{ end }} · GALLEY PROOF EDITION</span>
+    <span><em class="folio-opt">ISSUED </em>{{ $latestDate }} · {{ printf "%03d" $total }} DISPATCHES</span>
+  </div>
+  <div class="proof-banner">
+    <div class="proof-motto">
+      <p class="proof-kicker">PRIVATE EVENING BROADSHEET &amp; MARGINALIA</p>
+      <p class="proof-tagline">{{ site.Params.journal.tagline | default "记下生活，也留下学过的。" }}</p>
+      <p class="proof-subline">往空设备里丢了 <b>{{ $total }}</b> 篇手稿，不报错，也不等回音——正文归我，页边冷面旁批归 AI。</p>
+    </div>
+    <div class="proof-riffle-box">
+      <div class="riffle-readout">
+        <span class="riffle-label">ARCHIVE INDEX</span>
+        <strong class="riffle-code" id="riffle-code">NO. 001—{{ printf "%03d" $total }}</strong>
+      </div>
+      <button type="button" class="riffle-trigger" id="riffle-trigger" aria-expanded="false" aria-controls="riffle-slip">
+        <span class="riffle-dot" aria-hidden="true"></span><span>抽检旧档</span><kbd aria-hidden="true">↵</kbd>
+      </button>
+    </div>
+  </div>
+  <div class="riffle-slip" id="riffle-slip" hidden aria-live="polite">
+    <div class="riffle-slip-head">
+      <span class="riffle-slip-stamp" id="riffle-stamp">PROOF SLIP · NO. ---</span>
+      <div class="riffle-slip-actions">
+        <button type="button" class="riffle-mini" id="riffle-next">再抽一张 ↻</button>
+        <button type="button" class="riffle-mini" id="riffle-close" aria-label="收起抽检卡片">收起 ×</button>
+      </div>
+    </div>
+    <div class="riffle-slip-body">
+      <div class="riffle-slip-main">
+        <a class="riffle-slip-title" id="riffle-title" href="{{ "/posts/" | relURL }}">—</a>
+        <p class="riffle-slip-summary" id="riffle-summary"></p>
+      </div>
+      <blockquote class="riffle-slip-note" id="riffle-note-wrap">
+        <p id="riffle-note"></p>
+        <cite id="riffle-by"></cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
 <div class="desk-grid frame">
   <section class="recent" aria-labelledby="recent-title">
     <div class="first">
       <div class="section-line">
-        <h2 id="recent-title"><svg class="icon" aria-hidden="true"><use href="#ink-pen"/></svg>最近写下的</h2>
+        <h2 id="recent-title"><span class="proof-only sec-num" aria-hidden="true">01 /</span><svg class="icon" aria-hidden="true"><use href="#ink-pen"/></svg>最近写下的</h2>
         <a class="text-action" href="{{ "/posts/" | relURL }}"><svg class="icon" aria-hidden="true"><use href="#ink-books"/></svg>全部文章</a>
       </div>
       {{ range first 2 $articles }}{{ partial "desk_entry.html" (dict "page" . "home" true) }}{{ else }}<p class="empty">还没写到这里。慢慢来。</p>{{ end }}
@@ -20,7 +69,7 @@
       <aside class="margin" aria-labelledby="memo-title">
         <div class="memo">
           <div class="memo-bar">
-            <h2 id="memo-title"><svg class="icon" aria-hidden="true"><use href="#ink-twinkle"/></svg>AI 边批</h2>
+            <h2 id="memo-title"><span class="proof-only sec-num" aria-hidden="true">02 /</span><svg class="icon" aria-hidden="true"><use href="#ink-twinkle"/></svg>AI 边批</h2>
             <button class="ghost" id="another" title="换一条边批" aria-label="换一条边批"><svg class="icon" aria-hidden="true"><use href="#ink-next"/></svg></button>
           </div>
           <div id="slip" aria-live="polite" aria-atomic="true">
@@ -29,6 +78,39 @@
             <div class="memo-source"><a href="{{ $r.url }}">读原文《{{ $r.title }}》</a></div>
           </div>
         </div>
+        {{- $moments := where $articles "Params.categories" "intersect" (slice "moments") -}}
+        {{- if gt (len $moments) 0 }}
+        <section class="proof-only proof-wire-block" aria-labelledby="wire-title">
+          <div class="proof-side-head">
+            <h2 id="wire-title"><span class="sec-num" aria-hidden="true">03 /</span>不想上班 · 速记流</h2>
+            <a href="{{ "/categories/moments/" | relURL }}">全部 ({{ len $moments }}) →</a>
+          </div>
+          <ol class="proof-wire-list">
+            {{- range first 4 $moments }}
+              {{- $mr := partialCached "desk_record.html" . .RelPermalink }}
+              <li class="proof-wire-item">
+                <div class="wire-meta">
+                  <span class="wire-serial">#{{ $mr.serial }}</span>
+                  <time datetime="{{ $mr.date }}">{{ .Date.Format "01.02" }}</time>
+                  <a class="wire-link" href="{{ $mr.url }}">{{ $mr.title }}</a>
+                </div>
+                <p class="wire-excerpt">{{ .Plain | replaceRE "\\s+" " " | strings.TrimSpace | truncate 92 }}</p>
+              </li>
+            {{- end }}
+          </ol>
+        </section>
+        {{- end }}
+        <section class="proof-only proof-dossier" aria-labelledby="dossier-title">
+          <div class="proof-side-head">
+            <h2 id="dossier-title"><span class="sec-num" aria-hidden="true">04 /</span>拾遗索引 · 体裁</h2>
+            <a href="{{ "/categories/gleanings/" | relURL }}">目录 →</a>
+          </div>
+          <div class="dossier-links">
+            <a href="{{ "/categories/gleanings/?kind=notes" | relURL }}"><span>读书与考据札记</span><small>NOTES</small></a>
+            <a href="{{ "/categories/gleanings/?kind=dialogue" | relURL }}"><span>与 AI 的长谈录</span><small>DIALOGUE</small></a>
+            <a href="{{ "/categories/gleanings/?kind=poem+excerpt+epigraph" | relURL }}"><span>旧诗文与题记摘录</span><small>EXTRACTS</small></a>
+          </div>
+        </section>
       </aside>
     {{ end }}
   {{ end }}

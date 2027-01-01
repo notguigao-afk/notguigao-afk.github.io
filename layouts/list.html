@@ -27,6 +27,7 @@
         {{ range .Pages }}
           {{ $r := partialCached "desk_record.html" . .RelPermalink }}
           <a class="index-row" href="{{ $r.url }}" data-cat="{{ $r.cat }}">
+            <span class="proof-only index-serial">#{{ $r.serial }}</span>
             <time datetime="{{ $r.date }}">{{ .Date.Format "01.02" }}</time>
             <strong>{{ $r.title }}</strong>
             <span class="cat {{ $r.cat }}">{{ $r.label }}</span>

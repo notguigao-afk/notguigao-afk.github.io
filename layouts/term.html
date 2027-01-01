@@ -5,6 +5,7 @@
 <section class="sheet {{ if $category }}shelf shelf-{{ $term }}{{ end }}">
   <header class="chapter{{ if not $category }} tag-page{{ end }}">
     <div>
+      {{ if $category }}<p class="proof-only proof-sec-kicker">SECTION · {{ upper $term }} · {{ printf "%02d" (len $pages) }} ENTRIES</p>{{ end }}
       {{ if not $category }}<a class="text-action" href="{{ "/tags/" | relURL }}">标签</a>{{ end }}
       <h1>{{ .Title }}</h1>
       {{ $description := .Description }}
@@ -35,9 +36,10 @@
   {{ end }}
   {{ if and $category (eq $term "moments") }}
     {{ range $pages }}
+      {{- $mr := partialCached "desk_record.html" . .RelPermalink -}}
       <article class="moment">
         {{ if not .Params.hideDate }}
-          <time class="leaf" datetime="{{ .Date.Format "2006-01-02" }}"><span>{{ .Date.Format "2006.01" }}</span><b>{{ .Date.Format "02" }}</b><small>{{ index (slice "周日" "周一" "周二" "周三" "周四" "周五" "周六") (int .Date.Weekday) }}</small></time>
+          <time class="leaf" datetime="{{ .Date.Format "2006-01-02" }}"><em class="proof-only leaf-serial">#{{ $mr.serial }}</em><span>{{ .Date.Format "2006.01" }}</span><b>{{ .Date.Format "02" }}</b><small>{{ index (slice "周日" "周一" "周二" "周三" "周四" "周五" "周六") (int .Date.Weekday) }}</small></time>
         {{ end }}
         <div>
           <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>

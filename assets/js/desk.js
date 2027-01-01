@@ -6,16 +6,48 @@
   const indexURL = document.currentScript.dataset.index;
   const media = window.matchMedia('(prefers-color-scheme: dark)');
   const toggle = $('#theme-toggle');
+  const editionToggle = $('#edition-toggle');
   const lamp = $('#lamp');
   let themeTimer;
   function remember() {
     try { return localStorage.getItem('pref-theme'); } catch { return null; }
   }
+  function rememberEdition() {
+    try {
+      const q = new URLSearchParams(location.search).get('edition');
+      if (q === 'desk' || q === 'proof') return q;
+      return localStorage.getItem('pref-edition');
+    } catch { return null; }
+  }
+  function syncThemeColor() {
+    const themeColor = $('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim() || themeColor.content;
+  }
+  function setEdition(choice) {
+    const ed = choice === 'desk' ? 'desk' : 'proof';
+    root.dataset.edition = ed;
+    if (editionToggle) {
+      editionToggle.setAttribute('aria-label', ed === 'proof' ? '切换到水彩书房版式' : '切换到活字校样版式');
+    }
+    syncThemeColor();
+  }
+  function switchEdition(target) {
+    const next = (target === 'desk' || target === 'proof') ? target : (root.dataset.edition === 'proof' ? 'desk' : 'proof');
+    if (next === root.dataset.edition) return;
+    const apply = () => {
+      setEdition(next);
+      try { localStorage.setItem('pref-edition', next); } catch {}
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+  }
   function setTheme(choice) {
     const dark = choice === 'dark' || (choice !== 'light' && media.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
-    const themeColor = $('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim() || themeColor.content;
+    syncThemeColor();
     toggle.setAttribute('aria-label', dark ? '切换到白天' : '切换到夜晚');
     if (lamp) {
       const label = dark ? '关灯，切换到白天' : '开灯，切换到夜晚';
@@ -30,10 +62,16 @@
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
     try { localStorage.setItem('pref-theme', root.dataset.theme); } catch {}
   }
+  setEdition(rememberEdition() || root.dataset.edition);
   setTheme(remember());
   media.addEventListener('change', () => { if (!remember()) setTheme(); });
-  window.addEventListener('storage', e => { if (e.key === 'pref-theme') setTheme(e.newValue); });
+  window.addEventListener('storage', e => {
+    if (e.key === 'pref-theme') setTheme(e.newValue);
+    if (e.key === 'pref-edition' && e.newValue) setEdition(e.newValue);
+  });
   toggle.addEventListener('click', changeTheme);
+  editionToggle?.addEventListener('click', () => switchEdition());
+  $$('[data-set-edition]').forEach(btn => btn.addEventListener('click', () => switchEdition(btn.dataset.setEdition)));
   lamp?.addEventListener('click', changeTheme);
 
   let loading;
@@ -54,6 +92,7 @@
   }
   function meta(entry) {
     const line = node('div', '', 'meta');
+    if (entry.serial) line.append(node('span', 'NO. ' + entry.serial, 'proof-only entry-serial'));
     const date = node('time', entry.date.replaceAll('-', '.'));
     date.dateTime = entry.date;
     line.append(date, node('span', entry.label, 'cat ' + entry.cat));
@@ -130,6 +169,68 @@
     }
   }
   $$('[data-fish], #again').forEach(button => button.addEventListener('click', fish));
+
+  // Mechanical archive riffle drawer on the Proof broadsheet masthead.
+  const riffleBtn = $('#riffle-trigger');
+  const riffleNext = $('#riffle-next');
+  const riffleClose = $('#riffle-close');
+  const riffleSlip = $('#riffle-slip');
+  const riffleCode = $('#riffle-code');
+  if (riffleBtn && riffleSlip && riffleCode) {
+    const idleRange = riffleCode.textContent;
+    const riffleDraw = deck(item => item.url !== document.body.dataset.page);
+    let riffling = false;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    async function runRiffle() {
+      if (riffling) return;
+      riffling = true;
+      riffleBtn.disabled = true;
+      if (riffleNext) riffleNext.disabled = true;
+      try {
+        const items = await library();
+        const entry = riffleDraw(items);
+        if (!entry) return;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && items.length > 2) {
+          const delays = [26, 30, 36, 44, 54];
+          for (const d of delays) {
+            const sample = items[Math.floor(Math.random() * items.length)];
+            riffleCode.textContent = 'NO. ' + (sample.serial || '---') + ' ···';
+            await wait(d);
+          }
+        }
+        riffleCode.textContent = 'NO. ' + (entry.serial || '---') + ' / ' + entry.date.slice(5).replace('-', '.');
+        $('#riffle-stamp').textContent = 'PROOF SLIP · NO. ' + (entry.serial || '---') + ' · ' + entry.date.replaceAll('-', '.') + ' · ' + entry.label;
+        const link = $('#riffle-title');
+        link.href = entry.url;
+        link.textContent = entry.title;
+        $('#riffle-summary').textContent = entry.summary || '';
+        const noteWrap = $('#riffle-note-wrap');
+        if (entry.note) {
+          noteWrap.hidden = false;
+          $('#riffle-note').textContent = entry.note;
+          $('#riffle-by').textContent = '— ' + entry.by;
+        } else {
+          noteWrap.hidden = true;
+        }
+        riffleSlip.hidden = false;
+        riffleBtn.setAttribute('aria-expanded', 'true');
+        animate(riffleSlip);
+      } catch {
+        riffleCode.textContent = 'INDEX ERR';
+      } finally {
+        riffling = false;
+        riffleBtn.disabled = false;
+        if (riffleNext) riffleNext.disabled = false;
+      }
+    }
+    riffleBtn.addEventListener('click', runRiffle);
+    riffleNext?.addEventListener('click', runRiffle);
+    riffleClose?.addEventListener('click', () => {
+      riffleSlip.hidden = true;
+      riffleBtn.setAttribute('aria-expanded', 'false');
+      riffleCode.textContent = idleRange;
+    });
+  }
 
   const finder = $('#finder');
   const input = $('#query');
@@ -218,9 +319,12 @@
   });
   document.addEventListener('keydown', e => {
     if (e.isComposing || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
-    if (e.altKey && !e.repeat && e.key.toLowerCase() === 't') {
+    if (e.altKey && !e.repeat && (e.key.toLowerCase() === 't' || e.code === 'KeyT')) {
       e.preventDefault();
       changeTheme();
+    } else if (e.altKey && !e.repeat && (e.key.toLowerCase() === 'e' || e.code === 'KeyE')) {
+      e.preventDefault();
+      switchEdition();
     } else if (e.key === '/' && !e.altKey && !$('dialog[open]') &&
       !e.target.closest?.('input, textarea, [contenteditable]')) {
       e.preventDefault();
@@ -231,6 +335,7 @@
   window.addEventListener('pageshow', e => {
     if (e.persisted) {
       $$('dialog[open]').forEach(dialog => dialog.close());
+      setEdition(rememberEdition() || root.dataset.edition);
       setTheme(remember());
     }
   });

@@ -1,6 +1,20 @@
 <link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
+<script>
+  try {
+    var q = new URLSearchParams(location.search).get('edition');
+    var ed = (q === 'desk' || q === 'proof') ? q : localStorage.getItem('pref-edition');
+    if (ed === 'desk' || ed === 'proof') document.documentElement.dataset.edition = ed;
+    if (q === 'desk' || q === 'proof') localStorage.setItem('pref-edition', q);
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      var isDesk = document.documentElement.dataset.edition === 'desk';
+      tc.content = isDesk ? (dark ? '#191d28' : '#fcf9f2') : (dark ? '#111213' : '#f3f2ee');
+    }
+  } catch (e) {}
+</script>
 <noscript>
   <style>
-    [data-fish], #search-button, #theme-toggle, #another, [data-search], #lamp, [data-filter], #backtop {display:none!important}
+    [data-fish], #search-button, #theme-toggle, #edition-toggle, .proof-riffle-box, #another, [data-search], #lamp, [data-filter], #backtop {display:none!important}
   </style>
 </noscript>

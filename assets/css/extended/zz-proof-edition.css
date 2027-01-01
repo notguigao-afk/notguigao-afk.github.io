@@ -1,0 +1,1236 @@
+/* ==========================================================================
+   DUAL-EDITION ARCHITECTURE
+   - "desk"  : Original Watercolor Study (100% preserved when data-edition="desk")
+   - "proof" : Galley Proof & Evening Broadsheet (data-edition="proof")
+   ========================================================================== */
+
+html:not([data-edition="proof"]) .proof-only {
+  display: none !important;
+}
+/* Prevent hidden .proof-only first-child in .meta from triggering a leading middot in Desk mode */
+html:not([data-edition="proof"]) .meta > .proof-only:first-child + *::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Smooth cross-dissolve when flipping editions via View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 210ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Shared Edition Switcher (#edition-toggle) — adapts natively to both worlds */
+.tools #edition-toggle.edition-switch {
+  width: auto;
+  min-height: 44px;
+  padding: 0 .55rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: .24rem;
+  font: 500 .8rem/1 var(--ui);
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.edition-switch .ed-sep {
+  opacity: .42;
+  font-weight: 400;
+}
+/* In Watercolor Desk mode: gentle paper pill matching plum palette */
+html:not([data-edition="proof"]) .tools #edition-toggle.edition-switch {
+  background: color-mix(in srgb, var(--wash) 52%, transparent);
+  color: var(--sub);
+  padding-inline: .72rem;
+  margin-right: .15rem;
+}
+html:not([data-edition="proof"]) .edition-switch .ed-desk {
+  color: var(--accent);
+  font-weight: 600;
+}
+html:not([data-edition="proof"]) .edition-switch .ed-proof {
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-edition="proof"]) .tools #edition-toggle.edition-switch:hover {
+    background: var(--wash);
+    color: var(--accent);
+  }
+  html:not([data-edition="proof"]) .tools #edition-toggle.edition-switch:hover .ed-proof {
+    color: var(--ink);
+  }
+}
+
+/* ==========================================================================
+   EDITION I: GALLEY PROOF ("校样 · 私人晚报")
+   Cold linen newsprint, carbon ink, bilingual serif sharpness & vermilion mark
+   ========================================================================== */
+
+html:root[data-edition="proof"] {
+  --paper: #f3f2ee;
+  --page: #faf9f6;
+  --slip: #e8e6df;
+  --ink: #141413;
+  --sub: #474641;
+  --muted: #696760;
+  --line: #d1cec5;
+  --strong-rule: #141413;
+  --accent: #c23625;
+  --accent-ink: #faf9f6;
+  --crease: #c23625;
+  --wash: rgba(194, 54, 37, 0.085);
+  --ochre: #474641;
+  --green: #474641;
+  --tape: transparent;
+  --drop: rgba(20, 20, 19, 0.07);
+  /* Roman editorial serif with true italic ahead of variable Noto Serif SC */
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --ui: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+  --rule: 1px solid var(--line);
+  --frame: 71rem;
+  --imp-canvas: var(--paper);
+  --theme: var(--paper);
+  --primary: var(--ink);
+  --secondary: var(--sub);
+  --border: var(--line);
+  --code-bg: var(--page);
+  --code-block-bg: var(--page);
+}
+
+html:root[data-edition="proof"][data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111213;
+  --page: #181a1c;
+  --slip: #202326;
+  --ink: #e6e4dd;
+  --sub: #aca9a0;
+  --muted: #8a877e;
+  --line: #2a2d30;
+  --strong-rule: #e6e4dd;
+  --accent: #e55c4a;
+  --accent-ink: #111213;
+  --crease: #e55c4a;
+  --wash: rgba(229, 92, 74, 0.14);
+  --ochre: #aca9a0;
+  --green: #aca9a0;
+  --drop: rgba(0, 0, 0, 0.35);
+  --imp-canvas: var(--paper);
+  --theme: var(--paper);
+  --primary: var(--ink);
+  --secondary: var(--sub);
+  --border: var(--line);
+  --code-bg: var(--page);
+  --code-block-bg: var(--page);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root[data-edition="proof"][data-theme="auto"] {
+    color-scheme: dark;
+    --paper: #111213;
+    --page: #181a1c;
+    --slip: #202326;
+    --ink: #e6e4dd;
+    --sub: #aca9a0;
+    --muted: #8a877e;
+    --line: #2a2d30;
+    --strong-rule: #e6e4dd;
+    --accent: #e55c4a;
+    --accent-ink: #111213;
+    --crease: #e55c4a;
+    --wash: rgba(229, 92, 74, 0.14);
+    --ochre: #aca9a0;
+    --green: #aca9a0;
+    --drop: rgba(0, 0, 0, 0.35);
+    --imp-canvas: var(--paper);
+    --theme: var(--paper);
+    --primary: var(--ink);
+    --secondary: var(--sub);
+    --border: var(--line);
+    --code-bg: var(--page);
+    --code-block-bg: var(--page);
+  }
+}
+
+/* Matte print tooth instead of watercolor blotch */
+html[data-edition="proof"] body::before {
+  opacity: .022;
+}
+html[data-edition="proof"] body.changing,
+html[data-edition="proof"] body.changing .proof-riffle-box,
+html[data-edition="proof"] body.changing .riffle-slip,
+html[data-edition="proof"] body.changing .memo,
+html[data-edition="proof"] body.changing .annotation {
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+html[data-edition="proof"] .memo::before,
+html[data-edition="proof"] dialog::before {
+  display: none;
+}
+
+/* Hide all watercolor illustrations & whimsical brushes in Proof edition */
+html[data-edition="proof"] .hero,
+html[data-edition="proof"] .chapter-art,
+html[data-edition="proof"] figure.room,
+html[data-edition="proof"] .missing .plate {
+  display: none !important;
+}
+
+/* Crisp focus ring & mechanical active feel */
+html[data-edition="proof"] :focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   1. HEADER & MASTHEAD NAVIGATION
+   -------------------------------------------------------------------------- */
+html[data-edition="proof"] .head {
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+html[data-edition="proof"] .brand {
+  font: 700 1.24rem/1 var(--mono);
+  letter-spacing: -.045em;
+  gap: .52rem;
+}
+html[data-edition="proof"] .brand .symbol {
+  display: none;
+}
+html[data-edition="proof"] .brand::before {
+  content: "";
+  width: .52rem;
+  height: .52rem;
+  background: var(--accent);
+  flex: none;
+  display: inline-block;
+}
+html[data-edition="proof"] .brand-spec {
+  font: 400 .75rem/1 var(--mono);
+  letter-spacing: .02em;
+  color: var(--muted);
+  padding-left: .48rem;
+  margin-left: .12rem;
+  border-left: 1px solid var(--line);
+}
+html[data-edition="proof"] .nav {
+  font-size: .92rem;
+  gap: clamp(1.15rem, 2.4vw, 2.25rem);
+}
+html[data-edition="proof"] .nav a {
+  letter-spacing: .04em;
+  color: var(--sub);
+}
+html[data-edition="proof"] .nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* Replace wobbly -3deg brush stroke with razor-sharp 2px vermilion bar */
+html[data-edition="proof"] .nav a[aria-current]::after {
+  height: 2px;
+  bottom: -0.86rem;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  border-radius: 0;
+  transform: none;
+}
+
+/* Edition toggle styled as typesetter's stamp in Proof mode */
+html[data-edition="proof"] .tools #edition-toggle.edition-switch {
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  background: var(--page);
+  padding: 0 .62rem;
+  min-height: 36px;
+  margin-block: 4px;
+  margin-right: .25rem;
+  font: 500 .76rem/1 var(--mono);
+}
+html[data-edition="proof"] .edition-switch .ed-proof {
+  color: var(--ink);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+html[data-edition="proof"] .edition-switch .ed-proof::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+html[data-edition="proof"] .edition-switch .ed-desk {
+  color: var(--muted);
+}
+html[data-edition="proof"] .tools button:not(#edition-toggle),
+html[data-edition="proof"] .ghost {
+  border-radius: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="proof"] .nav a:hover {
+    color: var(--ink);
+  }
+  html[data-edition="proof"] .tools #edition-toggle.edition-switch:hover {
+    border-color: var(--strong-rule);
+  }
+  html[data-edition="proof"] .tools #edition-toggle.edition-switch:hover .ed-desk {
+    color: var(--accent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. HOMEPAGE BROADSHEET MASTHEAD & MECHANICAL ARCHIVE RIFFLE
+   -------------------------------------------------------------------------- */
+html[data-edition="proof"] .proof-masthead {
+  padding-top: .15rem;
+}
+html[data-edition="proof"] .proof-folio-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding: .58rem 0;
+  border-bottom: 1px solid var(--line);
+  font: 400 .75rem/1.4 var(--mono);
+  letter-spacing: .075em;
+  color: var(--muted);
+  text-transform: uppercase;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+html[data-edition="proof"] .proof-folio-bar span {
+  white-space: nowrap;
+}
+html[data-edition="proof"] .proof-folio-bar em {
+  font-style: normal;
+}
+html[data-edition="proof"] .proof-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+  padding: 1.55rem 0 1.65rem;
+  border-bottom: 4px double var(--strong-rule);
+}
+html[data-edition="proof"] .proof-kicker {
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: .48rem;
+}
+html[data-edition="proof"] .proof-tagline {
+  font: 700 clamp(1.75rem, 3.1vw, 2.48rem)/1.26 var(--serif);
+  letter-spacing: -.012em;
+  color: var(--ink);
+}
+html[data-edition="proof"] .proof-subline {
+  margin-top: .65rem;
+  font: 400 .95rem/1.7 var(--serif);
+  color: var(--sub);
+}
+html[data-edition="proof"] .proof-subline b {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mechanical Index Riffle Unit */
+html[data-edition="proof"] .proof-riffle-box {
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  padding: .68rem .85rem .68rem 1rem;
+  background: var(--page);
+  border: 1px solid var(--strong-rule);
+}
+html[data-edition="proof"] .riffle-readout {
+  display: flex;
+  flex-direction: column;
+  gap: .22rem;
+}
+html[data-edition="proof"] .riffle-label {
+  font: 500 .75rem/1 var(--mono);
+  letter-spacing: .09em;
+  color: var(--muted);
+}
+html[data-edition="proof"] .riffle-code {
+  font: 700 .98rem/1.15 var(--mono);
+  letter-spacing: .03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 7.4rem;
+}
+html[data-edition="proof"] .riffle-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  min-height: 44px;
+  padding: 0 .95rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  font: 500 .86rem/1 var(--ui);
+  letter-spacing: .03em;
+  transition: background-color 120ms ease, transform 110ms var(--ease);
+}
+html[data-edition="proof"] .riffle-trigger:active {
+  transform: scale(.97);
+}
+html[data-edition="proof"] .riffle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+html[data-edition="proof"] .riffle-trigger kbd {
+  font: 400 .76rem/1 var(--mono);
+  opacity: .68;
+  margin-left: .1rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="proof"] .riffle-trigger:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  html[data-edition="proof"] .riffle-trigger:hover .riffle-dot {
+    background: var(--accent-ink);
+  }
+}
+
+/* Inline Riffle Proof Slip Drawer */
+html[data-edition="proof"] .riffle-slip {
+  background: var(--page);
+  border-inline: 1px solid var(--line);
+  border-bottom: 2px solid var(--strong-rule);
+  padding: 1.1rem 1.35rem 1.25rem;
+}
+html[data-edition="proof"] .riffle-slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: .7rem;
+  margin-bottom: .9rem;
+  border-bottom: 1px solid var(--line);
+}
+html[data-edition="proof"] .riffle-slip-stamp {
+  font: 600 .76rem/1.4 var(--mono);
+  letter-spacing: .07em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+html[data-edition="proof"] .riffle-slip-actions {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+}
+html[data-edition="proof"] .riffle-mini {
+  min-height: 36px;
+  padding: .25rem .5rem;
+  font: 500 .8rem/1 var(--ui);
+  color: var(--sub);
+  border-radius: 2px;
+}
+html[data-edition="proof"] .riffle-slip-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+  align-items: start;
+}
+html[data-edition="proof"] .riffle-slip-title {
+  font: 700 1.28rem/1.42 var(--serif);
+  color: var(--ink);
+  display: inline-block;
+}
+html[data-edition="proof"] .riffle-slip-summary {
+  margin-top: .45rem;
+  font-size: .94rem;
+  line-height: 1.75;
+  color: var(--sub);
+}
+html[data-edition="proof"] .riffle-slip-note {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+  font-size: .91rem;
+  line-height: 1.76;
+  color: var(--ink);
+}
+html[data-edition="proof"] .riffle-slip-note cite {
+  display: block;
+  margin-top: .45rem;
+  font: 400 .75rem/1.5 var(--mono);
+  font-style: normal;
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="proof"] .riffle-slip-title:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+  html[data-edition="proof"] .riffle-mini:hover {
+    color: var(--accent);
+    background: var(--wash);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. HOMEPAGE TWO-COLUMN NEWSPAPER GRID & SIDEBAR DEPARTMENTS
+   -------------------------------------------------------------------------- */
+html[data-edition="proof"] .desk-grid {
+  grid-template-columns: minmax(0, 1.62fr) minmax(18.5rem, 1fr);
+  gap: 0;
+  padding-top: 0;
+}
+html[data-edition="proof"] .recent {
+  padding: 1.55rem clamp(1.75rem, 3.6vw, 3.1rem) 1rem 0;
+}
+html[data-edition="proof"] .section-line {
+  padding-bottom: .65rem;
+  border-bottom: 1.5px solid var(--strong-rule);
+}
+html[data-edition="proof"] .section-line h2 {
+  font: 600 .95rem/1.4 var(--ui);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  gap: .45rem;
+}
+html[data-edition="proof"] .section-line h2 .icon,
+html[data-edition="proof"] .memo h2 .icon,
+html[data-edition="proof"] .text-action .icon {
+  display: none;
+}
+html[data-edition="proof"] .sec-num {
+  font: 700 .82rem/1 var(--mono);
+  color: var(--accent);
+  letter-spacing: .04em;
+}
+html[data-edition="proof"] .text-action {
+  font: 500 .84rem/1 var(--ui);
+  color: var(--sub);
+  letter-spacing: .03em;
+}
+
+/* Numbered Broadsheet Entries */
+html[data-edition="proof"] .entry {
+  padding: 1.45rem 0 1.55rem;
+  border-bottom: 1px solid var(--line);
+}
+html[data-edition="proof"] .entry .meta {
+  font-family: var(--mono);
+  font-size: .78rem;
+  gap: .65rem;
+  margin-bottom: .48rem;
+  color: var(--muted);
+}
+html[data-edition="proof"] .entry .meta > * + * {
+  gap: .65rem;
+}
+html[data-edition="proof"] .entry .meta > * + *::before {
+  width: 1px;
+  height: .72rem;
+  border-radius: 0;
+  background: var(--line);
+}
+html[data-edition="proof"] .entry-serial {
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+html[data-edition="proof"] .cat {
+  font: 500 .78rem/1.3 var(--ui);
+  color: var(--sub);
+}
+html[data-edition="proof"] .entry-kind {
+  font: 400 .76rem/1.3 var(--ui);
+  color: var(--muted);
+}
+
+/* Lead Article (First item on homepage) */
+html[data-edition="proof"] .first .entry:first-of-type {
+  padding: 1.65rem 0 1.85rem;
+  border-bottom: 1.5px solid var(--strong-rule);
+}
+html[data-edition="proof"] .first .entry:first-of-type .entry-serial {
+  color: var(--accent);
+}
+html[data-edition="proof"] .first .entry:first-of-type .entry-serial::before {
+  content: "● ";
+  font-size: .65em;
+  vertical-align: .1em;
+}
+html[data-edition="proof"] .first .entry:first-of-type h3 {
+  font-size: clamp(1.48rem, 2.25vw, 1.92rem);
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+html[data-edition="proof"] .first .entry:first-of-type > p {
+  -webkit-line-clamp: 3;
+  font-size: 1rem;
+  line-height: 1.82;
+  margin-top: .72rem;
+}
+html[data-edition="proof"] .entry :is(h2, h3) {
+  font-weight: 700;
+  line-height: 1.44;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="proof"] .entry:hover :is(h2, h3) a {
+    color: var(--accent);
+  }
+}
+
+/* Right Broadsheet Column (Marginalia + Wire Log + Slip-box Dossier) */
+html[data-edition="proof"] aside.margin {
+  position: static;
+  top: auto;
+  padding: 1.55rem 0 1.5rem clamp(1.6rem, 3.2vw, 2.75rem);
+  border-left: 1px solid var(--line);
+  align-self: stretch;
+}
+
+/* Flatten Washi-Taped Sticky Note into Crisp Red-Pencil Galley Slip */
+html[data-edition="proof"] .memo {
+  transform: none;
+  margin: 0;
+  padding: 1.15rem 1.25rem 1rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--accent);
+  box-shadow: none;
+  border-radius: 0;
+}
+html[data-edition="proof"] .memo::after {
+  display: none;
+}
+html[data-edition="proof"] .memo h2 {
+  font: 600 .88rem/1.4 var(--ui);
+  letter-spacing: .07em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+html[data-edition="proof"] .memo blockquote {
+  font: 400 1.02rem/1.8 var(--serif);
+  padding: .65rem 0 .85rem;
+  letter-spacing: .005em;
+}
+html[data-edition="proof"] .memo .by {
+  font: 400 .76rem/1.6 var(--mono);
+  color: var(--muted);
+  padding-bottom: .8rem;
+}
+html[data-edition="proof"] .memo-source {
+  border-top: 1px solid var(--line);
+  padding-top: .45rem;
+  font: 500 .85rem/1.5 var(--ui);
+}
+html[data-edition="proof"] .memo-source a {
+  color: var(--ink);
+  min-height: 38px;
+}
+
+/* Wire Log ("不想上班 · 速记流") & Dossier */
+html[data-edition="proof"] .proof-wire-block,
+html[data-edition="proof"] .proof-dossier {
+  margin-top: 1.9rem;
+  padding-top: 1.35rem;
+  border-top: 1.5px solid var(--strong-rule);
+}
+html[data-edition="proof"] .proof-side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+  margin-bottom: .85rem;
+}
+html[data-edition="proof"] .proof-side-head h2 {
+  font: 600 .88rem/1.4 var(--ui);
+  letter-spacing: .06em;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+html[data-edition="proof"] .proof-side-head a {
+  font: 500 .78rem/1.4 var(--ui);
+  color: var(--sub);
+}
+html[data-edition="proof"] .proof-wire-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+html[data-edition="proof"] .proof-wire-item {
+  padding: .82rem 0;
+  border-top: 1px solid var(--line);
+}
+html[data-edition="proof"] .wire-meta {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  font: 400 .76rem/1.4 var(--mono);
+  color: var(--muted);
+  margin-bottom: .32rem;
+}
+html[data-edition="proof"] .wire-serial {
+  color: var(--accent);
+  font-weight: 600;
+}
+html[data-edition="proof"] .wire-link {
+  font: 600 .95rem/1.45 var(--serif);
+  color: var(--ink);
+  margin-left: .12rem;
+}
+html[data-edition="proof"] .wire-excerpt {
+  font: 400 .89rem/1.68 var(--serif);
+  color: var(--sub);
+}
+html[data-edition="proof"] .dossier-links {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+html[data-edition="proof"] .dossier-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--line);
+  font: 500 .9rem/1.4 var(--serif);
+}
+html[data-edition="proof"] .dossier-links small {
+  font: 500 .75rem/1 var(--mono);
+  letter-spacing: .07em;
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="proof"] .wire-link:hover,
+  html[data-edition="proof"] .proof-side-head a:hover,
+  html[data-edition="proof"] .memo-source a:hover,
+  html[data-edition="proof"] .dossier-links a:hover {
+    color: var(--accent);
+  }
+  html[data-edition="proof"] .dossier-links a:hover small {
+    color: var(--accent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. ARTICLE READER — TRUE SIDE-BY-SIDE GALLEY PROOF & MARGINALIA
+   -------------------------------------------------------------------------- */
+.readtools-left {
+  display: inline-flex;
+  align-items: center;
+  gap: .85rem;
+}
+
+html[data-edition="proof"] .reader {
+  max-width: 63rem;
+  padding-top: 1.55rem;
+}
+html[data-edition="proof"] .readtools {
+  padding-bottom: .65rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 3px double var(--strong-rule);
+}
+html[data-edition="proof"] .reader-serial {
+  font: 600 .76rem/1 var(--mono);
+  letter-spacing: .08em;
+  color: var(--accent);
+  padding-left: .85rem;
+  border-left: 1px solid var(--line);
+}
+html[data-edition="proof"] .reader h1 {
+  font-size: clamp(1.82rem, 3.25vw, 2.42rem);
+  line-height: 1.32;
+  letter-spacing: -.012em;
+  margin-bottom: .85rem;
+}
+html[data-edition="proof"] .reader > .meta {
+  font-family: var(--mono);
+  font-size: .8rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.9rem;
+  border-bottom: 1px solid var(--line);
+}
+html[data-edition="proof"] .reader > .contents {
+  position: static;
+  max-height: none;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--strong-rule);
+  padding: .25rem 1.05rem;
+  margin-bottom: 2rem;
+}
+html[data-edition="proof"] .contents summary {
+  font: 600 .85rem/1.5 var(--ui);
+  color: var(--ink);
+  letter-spacing: .04em;
+}
+html[data-edition="proof"] .prose {
+  font-size: 1.035rem;
+  line-height: 1.78;
+}
+html[data-edition="proof"] .prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .22em;
+}
+html[data-edition="proof"] .prose blockquote {
+  border-left: 2px solid var(--strong-rule);
+  color: var(--sub);
+}
+html[data-edition="proof"] .prose pre {
+  border: 1px solid var(--line);
+  background: var(--page);
+}
+html[data-edition="proof"] .prose table {
+  border-top: 2px solid var(--strong-rule);
+  border-bottom: 1.5px solid var(--strong-rule);
+}
+html[data-edition="proof"] .prose th {
+  background: var(--page);
+  color: var(--ink);
+  font: 600 .82rem/1.4 var(--ui);
+  letter-spacing: .03em;
+  border-bottom: 1px solid var(--strong-rule);
+}
+html[data-edition="proof"] .prose tbody tr:nth-child(even) {
+  background: transparent;
+}
+html[data-edition="proof"] .reading-dialogue .question {
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+html[data-edition="proof"] .question > strong:first-child {
+  color: var(--accent);
+}
+html[data-edition="proof"] .answer > strong:first-child {
+  color: var(--ink);
+}
+
+/* Marginalia Note Styling (Mobile/Tablet stacked card + Desktop right margin rail) */
+html[data-edition="proof"] .reader > .annotation {
+  margin-top: 2.4rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-top: 2.5px solid var(--accent);
+  font-size: .93rem;
+  line-height: 1.82;
+}
+html[data-edition="proof"] .annotation h2 {
+  font: 700 .78rem/1.4 var(--mono);
+  letter-spacing: .08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+html[data-edition="proof"] .annotation h2 .icon {
+  display: none;
+}
+html[data-edition="proof"] .annotation h2::before {
+  content: "※ ";
+  font-weight: 700;
+}
+html[data-edition="proof"] .annotation .by {
+  font: 400 .75rem/1.6 var(--mono);
+  color: var(--muted);
+  margin-top: .75rem;
+  padding-top: .6rem;
+  border-top: 1px dashed var(--line);
+}
+
+/* Desktop Two-Column Galley Confrontation: Left Prose vs Right Margin Column */
+@media (min-width: 64rem) {
+  html[data-edition="proof"] .reader {
+    display: grid;
+    grid-template-columns: minmax(0, 40rem) minmax(15.5rem, 18.5rem);
+    column-gap: clamp(2.5rem, 4.8vw, 4.5rem);
+    align-items: start;
+  }
+  html[data-edition="proof"] .reader > .readtools {
+    grid-column: 1 / -1;
+  }
+  html[data-edition="proof"] .reader > h1,
+  html[data-edition="proof"] .reader > .meta,
+  html[data-edition="proof"] .reader > .contents,
+  html[data-edition="proof"] .reader > .prose,
+  html[data-edition="proof"] .reader > .reader-end {
+    grid-column: 1;
+  }
+  html[data-edition="proof"] .reader > .annotation {
+    grid-column: 2;
+    position: sticky;
+    top: 2.5rem;
+    margin-top: 0;
+    background: transparent;
+    border: 0;
+    border-top: 2px solid var(--accent);
+    border-left: 1px solid var(--line);
+    padding: .95rem 0 .95rem 1.35rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. CATEGORY SHELVES, MOMENTS LOG, FULL ARCHIVE, ABOUT & 404
+   -------------------------------------------------------------------------- */
+html[data-edition="proof"] .sheet {
+  max-width: 54rem;
+  padding-top: clamp(1.6rem, 3.5vw, 2.6rem);
+}
+html[data-edition="proof"] .chapter,
+html[data-edition="proof"] .page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 3px double var(--strong-rule);
+  padding-bottom: 1.25rem;
+  margin-bottom: .4rem;
+}
+html[data-edition="proof"] .chapter > div {
+  width: 100%;
+}
+html[data-edition="proof"] .proof-sec-kicker {
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  color: var(--accent);
+  margin-bottom: .45rem;
+}
+html[data-edition="proof"] .chapter h1,
+html[data-edition="proof"] .page-head h1,
+html[data-edition="proof"] .about-page h1 {
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+html[data-edition="proof"] .filter-bar button[aria-pressed="true"] {
+  color: var(--ink);
+}
+html[data-edition="proof"] .filter-bar button[aria-pressed="true"]::after {
+  height: 2px;
+  bottom: .35rem;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  border-radius: 0;
+  transform: none;
+}
+
+/* Moments ("不想上班") — Replace Tear-off Calendar Leaves with Timestamped Wire Log */
+html[data-edition="proof"] .shelf-moments {
+  max-width: 54rem;
+}
+html[data-edition="proof"] .moment {
+  grid-template-columns: 6.4rem minmax(0, 1fr);
+  gap: 1.8rem;
+  padding: 1.85rem 0 2rem;
+  border-bottom: 1px solid var(--line);
+}
+html[data-edition="proof"] .leaf {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  border-top: 2px solid var(--strong-rule);
+  border-radius: 0;
+  text-align: left;
+  padding: .5rem 0 0;
+  transform: none !important;
+}
+html[data-edition="proof"] .leaf::before,
+html[data-edition="proof"] .leaf::after {
+  display: none;
+}
+html[data-edition="proof"] .leaf-serial {
+  display: block;
+  font: 700 .75rem/1.4 var(--mono);
+  font-style: normal;
+  color: var(--accent);
+  margin-bottom: .18rem;
+}
+html[data-edition="proof"] .leaf span {
+  display: block;
+  font: 400 .76rem/1.4 var(--mono);
+  color: var(--muted);
+}
+html[data-edition="proof"] .leaf b {
+  font: 700 1.65rem/1.2 var(--mono);
+  color: var(--ink);
+  margin: .1rem 0;
+}
+html[data-edition="proof"] .leaf small {
+  font: 400 .76rem/1.4 var(--ui);
+  color: var(--muted);
+}
+html[data-edition="proof"] .moment .annotation {
+  margin-top: 1.1rem;
+  padding: .75rem 1rem;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-left: 2.5px solid var(--accent);
+  font-size: .9rem;
+}
+
+/* Full Archive Ledger (/posts/) */
+html[data-edition="proof"] .index-month {
+  font: 700 .92rem/1.4 var(--mono);
+  letter-spacing: .06em;
+  color: var(--ink);
+  padding: 1.8rem 0 .55rem;
+  border-bottom: 1.5px solid var(--strong-rule);
+}
+html[data-edition="proof"] .index-row {
+  grid-template-columns: 3.3rem 3.8rem minmax(0, 1fr) auto;
+  padding: .82rem .35rem;
+}
+html[data-edition="proof"] .index-serial {
+  font: 600 .78rem/1.4 var(--mono);
+  color: var(--muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="proof"] .index-row:hover {
+    background: var(--page);
+  }
+  html[data-edition="proof"] .index-row:hover .index-serial,
+  html[data-edition="proof"] .index-row:hover strong {
+    color: var(--accent);
+  }
+}
+
+/* About Page — Editorial Manifesto & Numbered Tracklist */
+html[data-edition="proof"] .about-page {
+  max-width: 46rem;
+  padding-top: 1.8rem;
+}
+html[data-edition="proof"] .proof-colophon-bar {
+  display: flex;
+  justify-content: space-between;
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .09em;
+  color: var(--accent);
+  padding-bottom: .55rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+html[data-edition="proof"] .about-page h1 {
+  text-align: left;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.65rem;
+  border-bottom: 3px double var(--strong-rule);
+}
+html[data-edition="proof"] .about {
+  max-width: none;
+}
+html[data-edition="proof"] .about-songs {
+  counter-reset: track;
+}
+html[data-edition="proof"] .about-songs li {
+  counter-increment: track;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: .25rem 1.25rem;
+}
+html[data-edition="proof"] .about-songs li::before {
+  content: "0" counter(track);
+  width: 2.75rem;
+  height: 2.75rem;
+  aspect-ratio: auto;
+  transform: none;
+  margin-top: .15rem;
+  background: var(--page);
+  border: 1px solid var(--strong-rule);
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  font: 700 .86rem/1 var(--mono);
+  color: var(--accent);
+}
+html[data-edition="proof"] .about-songs__title {
+  color: var(--ink);
+  font-weight: 700;
+  margin-left: 0;
+}
+html[data-edition="proof"] .about-map strong {
+  color: var(--ink);
+}
+html[data-edition="proof"] .proof-editions-card {
+  margin-top: 2.6rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--page);
+  border: 1px solid var(--strong-rule);
+  border-top: 3px solid var(--accent);
+}
+html[data-edition="proof"] .proof-editions-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .08em;
+  color: var(--accent);
+  padding-bottom: .65rem;
+  margin-bottom: .8rem;
+  border-bottom: 1px solid var(--line);
+}
+html[data-edition="proof"] .proof-editions-card p {
+  font-size: .95rem;
+  line-height: 1.82;
+  color: var(--sub);
+}
+html[data-edition="proof"] .proof-editions-actions {
+  margin-top: 1rem;
+}
+html[data-edition="proof"] .proof-switch-btn {
+  min-height: 44px;
+  padding: 0 1.05rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  font: 500 .86rem/1 var(--ui);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="proof"] .proof-switch-btn:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+/* 404 Page & Modals & Footer in Proof Mode */
+html[data-edition="proof"] .proof-missing-stamp {
+  display: inline-flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1.15rem 1.75rem;
+  margin-bottom: 1.1rem;
+  background: var(--page);
+  border: 1px solid var(--strong-rule);
+  border-top: 3px solid var(--accent);
+  font-family: var(--mono);
+}
+html[data-edition="proof"] .proof-missing-stamp span {
+  font-size: .76rem;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+html[data-edition="proof"] .proof-missing-stamp strong {
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+}
+html[data-edition="proof"] dialog {
+  border-radius: 2px;
+  border: 1px solid var(--strong-rule);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+}
+html[data-edition="proof"] .modal-bar {
+  color: var(--ink);
+}
+html[data-edition="proof"] .modal-bar .symbol {
+  display: none;
+}
+html[data-edition="proof"] .cta {
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+  letter-spacing: .04em;
+}
+html[data-edition="proof"] mark {
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 600;
+  border-radius: 1px;
+  padding: 0 .14em;
+}
+html[data-edition="proof"] .bottom {
+  border-top: 1.5px solid var(--strong-rule);
+}
+html[data-edition="proof"] .to-top {
+  border-radius: 2px;
+  border-color: var(--strong-rule);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE ADAPTATIONS FOR PROOF EDITION
+   -------------------------------------------------------------------------- */
+@media (max-width: 62rem) {
+  html[data-edition="proof"] .brand-spec {
+    display: none;
+  }
+  html[data-edition="proof"] .proof-banner {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.15rem;
+  }
+  html[data-edition="proof"] .proof-riffle-box {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 53rem) {
+  html[data-edition="proof"] .desk-grid {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+  }
+  html[data-edition="proof"] .recent {
+    display: block;
+    padding-right: 0;
+  }
+  html[data-edition="proof"] aside.margin {
+    border-left: 0;
+    border-top: 3px double var(--strong-rule);
+    padding: 1.65rem 0 .5rem;
+    max-width: none;
+    width: 100%;
+  }
+  html[data-edition="proof"] .riffle-slip-body {
+    grid-template-columns: 1fr;
+    gap: .95rem;
+  }
+  html[data-edition="proof"] .riffle-slip-note {
+    padding-top: .75rem;
+    padding-left: .95rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  html[data-edition="proof"] .nav a[aria-current]::after {
+    bottom: -0.18rem;
+  }
+  html[data-edition="proof"] .proof-folio-bar {
+    letter-spacing: .035em;
+  }
+  html[data-edition="proof"] .proof-folio-bar .folio-vol,
+  html[data-edition="proof"] .proof-folio-bar .folio-opt {
+    display: none;
+  }
+  html[data-edition="proof"] .index-row {
+    grid-template-columns: 3.1rem 3.3rem minmax(0, 1fr);
+  }
+  html[data-edition="proof"] .index-row .cat {
+    grid-column: 3;
+  }
+  html[data-edition="proof"] .moment {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+  html[data-edition="proof"] .leaf b {
+    font-size: 1.35rem;
+  }
+  .tools #edition-toggle.edition-switch {
+    padding-inline: .48rem;
+    font-size: .76rem;
+  }
+}

@@ -11,5 +11,9 @@
 {{- with $note.text -}}
   {{- $sign = printf "%s ／ %s · %s" $author.name $author.model $author.effort -}}
 {{- end -}}
+{{- $serials := partialCached "desk_serials.html" site.Home -}}
+{{- $serial := index $serials .RelPermalink | default "000" -}}
+{{- $kind := partial "desk_kind.html" . -}}
+{{- $kindLabel := index (dict "essay" "随笔" "notes" "札记" "dialogue" "对谈" "poem" "诗文" "excerpt" "摘录" "epigraph" "题记" "moment" "速记") $kind | default "手稿" -}}
 {{- $summary := .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 112 -}}
-{{- return (dict "url" .RelPermalink "title" .Title "date" (.Date.Format "2006-01-02") "summary" $summary "cat" $cat "label" $label "note" ($note.text | default "") "by" $sign) -}}
+{{- return (dict "url" .RelPermalink "title" .Title "date" (.Date.Format "2006-01-02") "summary" $summary "cat" $cat "label" $label "note" ($note.text | default "") "by" $sign "serial" $serial "kind" $kind "kindLabel" $kindLabel "words" .FuzzyWordCount) -}}

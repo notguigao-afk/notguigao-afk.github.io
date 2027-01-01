@@ -234,6 +234,23 @@ def check_paintings() -> None:
             fail(f"interactive lamp or black hole missing on {url}")
 
 
+def check_editions() -> None:
+    home = public_html("index.html")
+    if 'data-edition="proof"' not in home:
+        fail('html must default to data-edition="proof"')
+    if 'id="edition-toggle"' not in home:
+        fail("header must expose #edition-toggle for seamless edition switching")
+    if 'id="riffle-trigger"' not in home:
+        fail("proof masthead must expose #riffle-trigger archive drawer")
+    proof_css = read(CSS_DIR / "zz-proof-edition.css")
+    if 'html:not([data-edition="proof"]) .proof-only' not in proof_css:
+        fail("zz-proof-edition.css must isolate .proof-only elements from desk edition")
+    if ".meta > .proof-only:first-child + *::before" not in proof_css:
+        fail("zz-proof-edition.css must suppress leading middot in desk .meta")
+    if re.search(r"font-size:\s*0\.7[0-4]rem", proof_css):
+        fail("proof edition labels must stay >= 0.75rem (12px)")
+
+
 CHECKS = [
     check_dark_token_bridge,
     check_skip_link,
@@ -246,6 +263,7 @@ CHECKS = [
     check_annotations,
     check_discovery,
     check_paintings,
+    check_editions,
 ]
 
 

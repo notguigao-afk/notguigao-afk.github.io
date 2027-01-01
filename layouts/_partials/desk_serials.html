@@ -1,0 +1,6 @@
+{{- /* Immutable chronological serial numbers (001 = oldest published post). */ -}}
+{{- $map := dict -}}
+{{- range $i, $p := (where site.RegularPages "Section" "posts").ByDate -}}
+  {{- $map = merge $map (dict $p.RelPermalink (printf "%03d" (add $i 1))) -}}
+{{- end -}}
+{{- return $map -}}

@@ -1,6 +1,10 @@
 {{ define "main" }}
 {{ if eq .File.ContentBaseName "about" }}
 <article class="about-page">
+  <div class="proof-only proof-colophon-bar">
+    <span>COLOPHON &amp; MANIFESTO</span>
+    <span>/dev/null · DUAL-EDITION ARCHITECTURE</span>
+  </div>
   <h1>关于这里</h1>
   <figure class="room" aria-label="窗边书房全景，唱机旁摆着三张唱片，桌角的黑洞正在吞一张稿纸。">
     <div class="art" aria-hidden="true">
@@ -9,8 +13,19 @@
     {{ partial "desk_spots.html" . }}
   </figure>
   <div class="about">{{ .Content }}</div>
+  <section class="proof-only proof-editions-card" aria-label="版式说明与切换">
+    <div class="proof-editions-head">
+      <span>EDITION SWITCHBOARD · 双版式共存</span>
+      <span>ALT + E 即时切换</span>
+    </div>
+    <p>本站同时保留两套独立审美的完整版式：当前所见的<strong>「校样（Galley Proof）」</strong>以冷亚麻新闻纸、中西文衬线混排、朱砂校对印记与页边旁批呈现；另一套<strong>「水彩（Watercolor Desk）」</strong>则以海湾窗边书房的十一幅昼夜手绘插画串联全站。点击顶栏右侧开关或下方按钮即可原位无缝切换。</p>
+    <div class="proof-editions-actions">
+      <button type="button" class="proof-switch-btn" data-set-edition="desk">切换至「水彩书房」版式 →</button>
+    </div>
+  </section>
 </article>
 {{ else }}
+{{ $r := partialCached "desk_record.html" . .RelPermalink }}
 {{ $kind := partial "desk_kind.html" . }}
 {{ $body := .Content }}
 {{ if eq $kind "dialogue" }}
@@ -18,14 +33,20 @@
 {{ end }}
 <article class="reader site-prose reading-{{ $kind }}">
   <div class="readtools">
-    {{ range first 1 (.GetTerms "categories") }}
-      <a class="text-action" href="{{ .RelPermalink }}"><svg class="icon" aria-hidden="true"><use href="#ink-books"/></svg>{{ .LinkTitle }}</a>
-    {{ end }}
+    <div class="readtools-left">
+      {{ range first 1 (.GetTerms "categories") }}
+        <a class="text-action" href="{{ .RelPermalink }}"><svg class="icon" aria-hidden="true"><use href="#ink-books"/></svg>{{ .LinkTitle }}</a>
+      {{ end }}
+      {{ if eq .Section "posts" }}<span class="proof-only reader-serial">NO. {{ $r.serial }} · {{ upper $kind }}</span>{{ end }}
+    </div>
     <button class="text-action" aria-haspopup="dialog" data-fish><svg class="icon" aria-hidden="true"><use href="#ink-dice"/></svg>捞一篇</button>
   </div>
   <h1>{{ .Title }}</h1>
   {{ if not (or .Params.hideDate (.Param "hideMeta")) }}
-    <div class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format site.Params.DateFormat }}</time></div>
+    <div class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format site.Params.DateFormat }}</time>
+      {{ if eq .Section "posts" }}<span class="proof-only">{{ $r.kindLabel }} · 约 {{ $r.words }} 字</span>{{ end }}
+    </div>
   {{ end }}
   {{ partial "reader_contents.html" . }}
   <div class="prose">{{ if .Param "disableAnchoredHeadings" }}{{ $body | safeHTML }}{{ else }}{{ partial "anchored_headings.html" ($body | safeHTML) }}{{ end }}</div>

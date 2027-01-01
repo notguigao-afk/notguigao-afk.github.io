@@ -2,10 +2,12 @@
 {{- with .page -}}
 {{- $r := partialCached "desk_record.html" . .RelPermalink -}}
 {{- $kind := partial "desk_kind.html" . -}}
-<article class="entry" data-kind="{{ $kind }}" data-cat="{{ $r.cat }}">
+<article class="entry" data-kind="{{ $kind }}" data-cat="{{ $r.cat }}" data-serial="{{ $r.serial }}">
   <div class="meta">
+    <span class="proof-only entry-serial">NO. {{ $r.serial }}</span>
     <time datetime="{{ $r.date }}">{{ .Date.Format "2006.01.02" }}</time>
     <span class="cat {{ $r.cat }}">{{ $r.label }}</span>
+    {{- if ne $r.kindLabel $r.label }}<span class="proof-only entry-kind">{{ $r.kindLabel }}</span>{{- end }}
   </div>
   {{ if $home }}<h3><a href="{{ $r.url }}">{{ $r.title }}</a></h3>
   {{ else }}<h2><a href="{{ $r.url }}">{{ $r.title }}</a></h2>{{ end }}
