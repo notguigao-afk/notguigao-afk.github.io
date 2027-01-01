@@ -17,3 +17,8 @@ resources/_gen/
 
 # Isolated worktrees (parent checkout)
 .worktrees/
+
+# Local drafts, image generations, and UI prototypes
+drafts/
+generated_images/
+prototypes/
