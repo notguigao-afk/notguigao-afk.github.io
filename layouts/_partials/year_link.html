@@ -1,0 +1,5 @@
+{{- with site.GetPage "/rewind" -}}
+  {{- range first 1 .RegularPages.ByDate.Reverse -}}
+    <a class="text-action year-link" href="{{ .RelPermalink }}">{{ .Params.year }} 年刊<span class="proof-only">《{{ .Title }}》</span><span aria-hidden="true">↗</span></a>
+  {{- end -}}
+{{- end -}}

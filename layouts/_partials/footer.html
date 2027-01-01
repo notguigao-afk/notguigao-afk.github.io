@@ -1,9 +1,10 @@
 {{ if not (.Param "hideFooter") }}
 <footer class="frame bottom">
-  <p class="sign">写得多慢都行。至少是自己的。</p>
+  <p class="sign">{{ site.Params.journal.signoff }}</p>
   <div>
     <a href="{{ "/" | relURL }}">© {{ now.Year }} {{ site.Title }}</a>
     <a href="{{ "/posts/" | relURL }}">全部文章</a>
+    {{ with site.GetPage "/rewind" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
     <a href="{{ "/tags/" | relURL }}">标签</a>
     {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
   </div>

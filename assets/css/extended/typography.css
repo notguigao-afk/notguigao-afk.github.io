@@ -172,7 +172,7 @@ html[data-click] dialog[open],html[data-click] .float-in {animation:paper 210ms 
 }
 @media(min-width:31rem) and (max-width:44rem) {
   .scene {width:min(115%,35rem);margin-left:-9%}
-  .opener {flex-direction:row;justify-content:center;gap:1.35rem;margin-top:.95rem}
+  .opener {flex-flow:row wrap;justify-content:center;gap:.6rem 1.35rem;margin-top:.95rem}
 }
 @media(max-width:44rem) and (max-height:46rem) {
   .scene {width:min(120%,max(18rem,54vh));margin-left:-13%}

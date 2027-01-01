@@ -1,6 +1,6 @@
 # /dev/null
 
-> 记下生活，也留下学过的。
+> 我刚才想说啥来着？
 
 一个安静的角落。<https://notguigao-afk.github.io/>
 
@@ -20,6 +20,10 @@ hugo server -D
 ## 部署
 
 推到 `main`，GitHub Actions 自己会把它送到该去的地方。
+
+## 年刊
+
+[《占个位子》](https://notguigao-afk.github.io/rewind/2026/) 收录建站至 2026 年底的 48 篇文章，包括六篇旧文。各期在 `content/rewind/年份/` 下独立保存正文、封面和样式。篇目按首次入站年份选取，按原文落款排序，写入当期的 `posts` 清单。以后补录旧文时，往期编号保持不变。
 
 ## AI 边批
 

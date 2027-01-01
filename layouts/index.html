@@ -16,8 +16,8 @@
   </div>
   <div class="proof-banner">
     <div class="proof-motto">
-      <p class="proof-kicker">PRIVATE EVENING BROADSHEET &amp; MARGINALIA</p>
-      <p class="proof-tagline">{{ site.Params.journal.tagline | default "记下生活，也留下学过的。" }}</p>
+      {{ partial "year_link.html" . }}
+      <h1 class="proof-tagline">{{ delimit site.Params.journal.tagline "" }}</h1>
       <p class="proof-subline">往空设备里丢了 <b>{{ $total }}</b> 篇手稿，不报错，也不等回音——正文归我，页边冷面旁批归 AI。</p>
     </div>
     <div class="proof-riffle-box">

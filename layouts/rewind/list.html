@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="sheet">
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  <ul class="year-shelf">
+    {{ range .RegularPages.ByDate.Reverse }}
+      {{ $cover := .Resources.Get "cover.webp" }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="">
+          <span>{{ .Params.year }}</span>{{ .Title }}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

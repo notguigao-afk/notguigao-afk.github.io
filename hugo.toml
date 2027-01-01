@@ -56,4 +56,6 @@ theme = 'PaperMod'
     msapplication_TileColor = "#191d28"
 
   [params.journal]
-    tagline = "记下生活，也留下学过的。"
+    # Watercolor puts the second phrase on its own line on wide screens.
+    tagline = ["我刚才想说", "啥来着？"]
+    signoff = "哦对，想起来了。下次写。"

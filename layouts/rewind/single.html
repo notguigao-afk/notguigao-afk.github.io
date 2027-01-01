@@ -1,0 +1,74 @@
+{{- /* Standalone issue. Keep the edition switcher and global desk styles outside the book. */ -}}
+{{- $cover := .Resources.Get "cover.webp" -}}
+{{- $fonts := resources.Get "css/extended/fonts.css" | minify | fingerprint -}}
+{{- $style := .Resources.Get "issue.css" | minify | fingerprint -}}
+{{- $title := printf "%s · %d 年刊 | %s" .Title .Params.year site.Title -}}
+<!doctype html>
+<html lang="{{ site.Language }}" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $cover.Permalink }}">
+  <meta property="og:image:alt" content="{{ .Params.coverAlt }}">
+  <script>
+    try {
+      const mode = localStorage.getItem('pref-theme');
+      if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ $fonts.RelPermalink }}">
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+</head>
+<body>
+  <a class="skip" href="#story">跳到正文</a>
+  <nav class="rail" aria-label="年刊导航">
+    <a href="{{ site.Home.RelPermalink }}">← 返回博客</a>
+    <a href="#contents">本期目录 ↓</a>
+  </nav>
+  <main>
+    <article>
+      <header class="cover">
+        <img src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}"
+             alt="{{ .Params.coverAlt }}" fetchpriority="high">
+        <div class="imprint">
+          <p>{{ site.Title }}<span>{{ .Params.year }} 年刊</span></p>
+          <h1>{{ .Title }}</h1>
+        </div>
+      </header>
+      <div class="story" id="story" tabindex="-1">
+        {{ .Content }}
+      </div>
+      <footer class="credit">年刊执笔　{{ .Params.by }}</footer>
+    </article>
+    <details>
+      <summary>本期目录 <span>{{ len .Params.posts }} 篇</span></summary>
+      <ol id="contents" tabindex="-1">
+        {{- range $i, $slug := .Params.posts }}
+          {{- with site.GetPage (printf "/posts/%s" $slug) }}
+          <li><a href="{{ .RelPermalink }}">
+            <span class="serial">{{ printf "%03d" (add $i 1) }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+            <span>{{ .Title }}</span>
+          </a></li>
+          {{- else }}
+            {{- errorf "Missing article %s in %s" $slug $.RelPermalink }}
+          {{- end }}
+        {{- end }}
+      </ol>
+    </details>
+  </main>
+  <nav class="rail" aria-label="刊末导航">
+    <a href="{{ site.Home.RelPermalink }}">← 返回博客</a>
+    <a href="{{ .Parent.RelPermalink }}">历年年刊</a>
+    <a href="#top">回到封面 ↑</a>
+  </nav>
+</body>
+</html>

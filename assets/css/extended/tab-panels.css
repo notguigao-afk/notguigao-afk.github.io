@@ -9,6 +9,8 @@
 .opener {display:flex;flex-direction:column;align-items:flex-start;gap:1.55rem;margin-top:1.35rem}
 .opener p {font-size:1.047rem;line-height:1.75;color:var(--sub);letter-spacing:.02em}
 .opener b {font-size:1.07em;color:var(--accent);font-weight:700}
+.desk-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.35rem}
+.year-link {gap:.3em}
 .scene {aspect-ratio:1672/941;position:absolute;width:70%;right:-5.45%;top:50%;transform:translateY(-50%);isolation:isolate}
 .scene .art, .scene img {width:100%;height:100%;position:absolute;inset:0;display:block;user-select:none}
 .scene .art {pointer-events:none;
@@ -86,7 +88,7 @@ time {font-variant-numeric:tabular-nums}
   margin-top:4rem;padding:1.4rem 0 2.1rem;border-top:var(--rule);font-size:.84rem;color:var(--muted)}
 .bottom a {display:inline-flex;min-height:44px;align-items:center}
 .bottom .sign {font:400 .96rem/1.8 var(--serif);color:var(--sub)}
-.bottom div {display:flex;align-items:center;gap:0 1.1rem}
+.bottom div {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(.65rem,3vw,1.1rem)}
 .to-top {position:fixed;bottom:1.2rem;right:1.25rem;box-shadow:0 1px 5px var(--drop);color:var(--accent);
   font:500 .84rem var(--ui);background:var(--page);border:var(--rule);z-index:4}
 .sheet {max-width:49rem;padding:clamp(2rem,5vw,4rem) 0 1rem;margin:auto}
@@ -220,3 +222,10 @@ html:root[data-theme="dark"] .plate::after {content:"";position:absolute;top:-1.
 .site-prose .paginav .next {grid-column:2}
 .site-prose .paginav .title {color:var(--accent);font:500 .88rem/1.55 var(--ui);letter-spacing:.05em}
 .site-prose .paginav a:hover {background:none;color:var(--accent)}
+
+/* The shelf follows the reader's edition. Each issue has its own typography. */
+.year-shelf {list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));
+  gap:2rem;padding:1.6rem 0}
+.year-shelf a {display:block;font-size:1.24rem;font-weight:600;letter-spacing:.04em}
+.year-shelf img {display:block;width:100%;height:auto;margin-bottom:.85rem}
+.year-shelf span {font:400 .96rem var(--mono);color:var(--accent);margin-right:1rem}
