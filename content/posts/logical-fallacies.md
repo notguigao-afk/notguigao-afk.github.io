@@ -4,6 +4,7 @@ draft = false
 title = '常见逻辑谬误学习小记'
 categories = ['gleanings']
 presentation = 'notes'
+isCJKLanguage = true
 tags = []
 summary = '只提议周五远程办公，怎么就成了全员散养、公司倒闭、变相旷工？用同一个例子分清稻草人谬误、滑坡谬误和偷换概念，再对照一则评论与三篇原文。'
 +++
