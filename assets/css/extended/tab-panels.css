@@ -188,8 +188,9 @@ html:root[data-theme="dark"] .plate::after {content:"";position:absolute;top:-1.
 /* Scale the full painting and its two hotspots together on shorter screens. */
 .room {position:relative;aspect-ratio:1672/941;max-width:clamp(30rem,98vh,55rem);
   margin:0 auto clamp(1.25rem,3vh,2rem)}
-.room .lamp {left:79%;top:30%;width:11%;height:17%}
-.room .hole {left:78%;top:57.5%;width:11%;height:9%}
+.room .lamp {left:80.8%;top:30.5%;width:10%;height:17%}
+.room .hole {left:80.35%;top:58.7%;width:9%;height:9%}
+.room .hole::before {inset:28% 10%;transform:none}
 .room .hole .tip {left:auto;right:102%;bottom:25%}
 .room .art {position:absolute;inset:0;pointer-events:none;
   mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);
@@ -200,8 +201,8 @@ html:root[data-theme="dark"] .plate::after {content:"";position:absolute;top:-1.
   box-shadow:1px 1px 4px var(--drop),inset 0 0 12px #60393022}
 .about-songs li:first-child::before {background:#8faea5 url("/images/zhao-zi-ji.webp") center/cover no-repeat}
 .about-songs li:nth-child(2)::before {transform:rotate(3deg);
-  background:radial-gradient(circle at 53% 40%,#ffe1a4 0 8%,transparent 10%),linear-gradient(#6e899b,#efbb87 50%,#b69a73 51%,#76869a 55%,#344962)}
-.about-songs li:nth-child(3)::before {background:linear-gradient(154deg,transparent 60%,#4a6a5d 61%),linear-gradient(20deg,#879982 46%,transparent 47%),linear-gradient(#a9bfbe,#f7deb1 47%)}
+  background:#eac4ac url("/images/xiang-zi-you.webp") center/cover no-repeat}
+.about-songs li:nth-child(3)::before {background:#7b9961 url("/images/ren-wo-xing.webp") center/cover no-repeat}
 .about-songs__title {align-self:end;margin-left:-.45em}
 .about-songs__body {grid-column:2}
 .about-map strong {color:var(--accent)}
