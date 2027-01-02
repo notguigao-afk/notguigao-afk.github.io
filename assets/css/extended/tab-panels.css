@@ -197,8 +197,8 @@ html:root[data-theme="dark"] .plate::after {content:"";position:absolute;top:-1.
 .room img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .about-songs li {position:relative;grid-template-columns:4.5rem minmax(0,1fr);gap:.35rem 1.6rem}
 .about-songs li::before {content:"";grid-row:span 2;width:4.5rem;aspect-ratio:1;transform:rotate(-4deg);margin-top:.5rem;
-  background:radial-gradient(circle at 50% 48%,#bb6443 0 32%,transparent 34%),linear-gradient(160deg,#f6e7c4,#dac1a5);
   box-shadow:1px 1px 4px var(--drop),inset 0 0 12px #60393022}
+.about-songs li:first-child::before {background:#8faea5 url("/images/zhao-zi-ji.webp") center/cover no-repeat}
 .about-songs li:nth-child(2)::before {transform:rotate(3deg);
   background:radial-gradient(circle at 53% 40%,#ffe1a4 0 8%,transparent 10%),linear-gradient(#6e899b,#efbb87 50%,#b69a73 51%,#76869a 55%,#344962)}
 .about-songs li:nth-child(3)::before {background:linear-gradient(154deg,transparent 60%,#4a6a5d 61%),linear-gradient(20deg,#879982 46%,transparent 47%),linear-gradient(#a9bfbe,#f7deb1 47%)}
