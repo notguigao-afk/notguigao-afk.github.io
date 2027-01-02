@@ -1,15 +1,20 @@
 <link rel="icon" href="{{ "favicon.svg" | absURL }}" type="image/svg+xml">
 <script>
   try {
+    var valid = { roof: 1, desk: 1, proof: 1 };
     var q = new URLSearchParams(location.search).get('edition');
-    var ed = (q === 'desk' || q === 'proof') ? q : localStorage.getItem('pref-edition');
-    if (ed === 'desk' || ed === 'proof') document.documentElement.dataset.edition = ed;
-    if (q === 'desk' || q === 'proof') localStorage.setItem('pref-edition', q);
+    var ed = valid[q] ? q : localStorage.getItem('pref-edition');
+    if (valid[ed]) document.documentElement.dataset.edition = ed;
+    if (valid[q]) localStorage.setItem('pref-edition', q);
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) {
       var dark = document.documentElement.dataset.theme === 'dark';
-      var isDesk = document.documentElement.dataset.edition === 'desk';
-      tc.content = isDesk ? (dark ? '#191d28' : '#fcf9f2') : (dark ? '#111213' : '#f3f2ee');
+      var cur = document.documentElement.dataset.edition;
+      tc.content = cur === 'desk'
+        ? (dark ? '#191d28' : '#fcf9f2')
+        : cur === 'proof'
+          ? (dark ? '#111213' : '#f3f2ee')
+          : (dark ? '#101521' : '#f2f7fa');
     }
   } catch (e) {}
 </script>

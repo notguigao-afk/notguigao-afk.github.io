@@ -1,0 +1,722 @@
+/* ==========================================================================
+   EDITION III: COASTAL ROOFTOP OBSERVATORY ("天台 · 晴空海风 / 深空余辉")
+   - ΔE = 0 sampled seamless backgrounds (#F2F7FA Day / #101521 Night)
+   - Perceptual paired Day/Night coastal-sky & astronomical-indigo palettes
+   - 84% frosted star-atlas film materiality & subtle celestial SVG micro-motion
+   - Zero fake editorial metadata; preserves self-hosted Noto Serif/Sans SC
+   ========================================================================== */
+
+html:not([data-edition="roof"]) .roof-only {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. PAIRED DAY & NIGHT COLOR TOKENS (WCAG AA/AAA VERIFIED + ΔE = 0 SAMPLED)
+   -------------------------------------------------------------------------- */
+html:root[data-edition="roof"] {
+  color-scheme: light;
+  --paper: #f2f7fa;
+  --page: #fafcfe;
+  --card: rgba(250, 252, 254, 0.84);
+  --card-strong: rgba(250, 252, 254, 0.94);
+  --card-border: rgba(27, 92, 168, 0.20);
+  --card-glow: rgba(56, 139, 224, 0.12);
+  --ink: #182330;
+  --sub: #46586b;
+  --muted: #586b7f;
+  --line: #d4dfe9;
+  --accent: #1b5ca8;
+  --accent-ink: #f7fafd;
+  --crease: #4d86c6;
+  --wash: rgba(27, 92, 168, 0.09);
+  --ochre: #a84b24;
+  --green: #1f6e66;
+  --tape: rgba(77, 134, 198, 0.25);
+  --slip: #e5eff7;
+  --drop: rgba(20, 46, 82, 0.08);
+  --rule: 1px solid var(--line);
+  --frame: 69rem;
+  --imp-canvas: var(--paper);
+  --theme: var(--imp-canvas);
+  --primary: var(--ink);
+  --secondary: var(--sub);
+  --border: var(--line);
+  --code-bg: var(--page);
+  --code-block-bg: var(--slip);
+}
+
+html:root[data-edition="roof"][data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101521;
+  --page: #161e2f;
+  --card: rgba(22, 30, 47, 0.84);
+  --card-strong: rgba(20, 28, 44, 0.94);
+  --card-border: rgba(124, 192, 255, 0.23);
+  --card-glow: rgba(92, 168, 255, 0.16);
+  --ink: #ebf1f8;
+  --sub: #b6c5d8;
+  --muted: #8b9eb7;
+  --line: #233049;
+  --accent: #7cc0ff;
+  --accent-ink: #0b1322;
+  --crease: #5e97d6;
+  --wash: rgba(124, 192, 255, 0.13);
+  --ochre: #f2b866;
+  --green: #6cd4c2;
+  --tape: rgba(124, 192, 255, 0.22);
+  --slip: #1a2438;
+  --drop: rgba(0, 0, 0, 0.44);
+  --imp-canvas: var(--paper);
+  --theme: var(--imp-canvas);
+  --primary: var(--ink);
+  --secondary: var(--sub);
+  --border: var(--line);
+  --code-bg: var(--page);
+  --code-block-bg: var(--slip);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root[data-edition="roof"][data-theme="auto"] {
+    color-scheme: dark;
+    --paper: #101521;
+    --page: #161e2f;
+    --card: rgba(22, 30, 47, 0.84);
+    --card-strong: rgba(20, 28, 44, 0.94);
+    --card-border: rgba(124, 192, 255, 0.23);
+    --card-glow: rgba(92, 168, 255, 0.16);
+    --ink: #ebf1f8;
+    --sub: #b6c5d8;
+    --muted: #8b9eb7;
+    --line: #233049;
+    --accent: #7cc0ff;
+    --accent-ink: #0b1322;
+    --crease: #5e97d6;
+    --wash: rgba(124, 192, 255, 0.13);
+    --ochre: #f2b866;
+    --green: #6cd4c2;
+    --tape: rgba(124, 192, 255, 0.22);
+    --slip: #1a2438;
+    --drop: rgba(0, 0, 0, 0.44);
+    --imp-canvas: var(--paper);
+    --theme: var(--imp-canvas);
+    --primary: var(--ink);
+    --secondary: var(--sub);
+    --border: var(--line);
+    --code-bg: var(--page);
+    --code-block-bg: var(--slip);
+  }
+}
+
+/* Clean sky atmosphere instead of heavy paper grain blotches */
+html[data-edition="roof"] body::before {
+  opacity: .018;
+}
+html[data-edition="roof"] .memo::before,
+html[data-edition="roof"] dialog::before {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. THREE-WAY EDITION SWITCHER & HEADER CHROME
+   -------------------------------------------------------------------------- */
+.edition-switch .ed-opt {
+  padding: .18rem .22rem;
+  border-radius: 999px;
+  transition: color 140ms ease, opacity 140ms ease;
+}
+
+/* Active state highlights per edition */
+html[data-edition="desk"] .edition-switch .ed-roof,
+html[data-edition="desk"] .edition-switch .ed-proof {
+  color: var(--muted);
+  font-weight: 400;
+}
+html[data-edition="proof"] .edition-switch .ed-roof {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+html[data-edition="roof"] .tools #edition-toggle.edition-switch {
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 10px -3px var(--drop);
+  color: var(--sub);
+  padding-inline: .66rem;
+  margin-right: .18rem;
+}
+html[data-edition="roof"] .edition-switch .ed-roof {
+  color: var(--accent);
+  font-weight: 600;
+}
+html[data-edition="roof"] .edition-switch .ed-desk,
+html[data-edition="roof"] .edition-switch .ed-proof {
+  color: var(--muted);
+}
+
+/* Sleek orbital arc underline for active nav & active filter buttons */
+html[data-edition="roof"] .nav a[aria-current]::after {
+  height: 2.5px;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 18%, var(--accent) 82%, transparent 100%);
+  border-radius: 999px;
+  transform: none;
+}
+html[data-edition="roof"] .filter-bar button[aria-pressed="true"]::after {
+  height: 2px;
+  bottom: .32rem;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  border-radius: 999px;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .edition-switch .ed-opt:hover {
+    color: var(--accent) !important;
+  }
+  html[data-edition="roof"] .tools #edition-toggle.edition-switch:hover {
+    border-color: var(--crease);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. REGISTERED ROOFTOP ARTWORK LAYERS & ZERO-SEAM BLENDING
+   -------------------------------------------------------------------------- */
+/* Swap Desk watercolor layers out when Rooftop edition is active */
+html[data-edition="roof"] .desk-scene-art,
+html[data-edition="roof"] .desk-room-art,
+html[data-edition="roof"] .desk-chapter-art,
+html[data-edition="roof"] .desk-lost-img {
+  display: none !important;
+}
+
+/* Registered Day/Night cross-fade inside .roof-art */
+.roof-art img {
+  transition: opacity 420ms var(--ease);
+}
+.roof-art .roof-night {
+  opacity: 0;
+}
+html:root[data-theme="dark"] .roof-art .roof-night {
+  opacity: 1;
+}
+html:root[data-theme="dark"] .roof-art .roof-day {
+  opacity: 0;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-theme="auto"] .roof-art .roof-night {
+    opacity: 1;
+  }
+  html:root[data-theme="auto"] .roof-art .roof-day {
+    opacity: 0;
+  }
+}
+
+/* Home Hero Rooftop Scene (.roof-scene-art) */
+html[data-edition="roof"] .scene {
+  aspect-ratio: 1344 / 756;
+  width: 72%;
+  right: -4.2%;
+}
+html[data-edition="roof"] .roof-scene-art,
+html[data-edition="roof"] .roof-scene-art img,
+html[data-edition="roof"] .roof-scene-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+html[data-edition="roof"] .roof-scene-art {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, #000 31%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 14%, #000 31%, #000 95%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Twin orbital trajectory underline beneath "啥来着？" */
+html[data-edition="roof"] .brush .desk-brush {
+  display: none;
+}
+html[data-edition="roof"] .brush svg.roof-orbit-line {
+  position: absolute;
+  bottom: -.06em;
+  left: -1%;
+  width: 103%;
+  height: .28em;
+  z-index: -1;
+  fill: none;
+  opacity: .86;
+}
+html[data-edition="roof"] .roof-orbit-line .orb-1 {
+  stroke: var(--crease);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+html[data-edition="roof"] .roof-orbit-line .orb-2 {
+  stroke: var(--ochre);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: .62;
+}
+
+/* Sub-pixel aligned Home Hero hotspots: Hurricane Lantern & Sky Black Hole */
+html[data-edition="roof"] .hero .lamp {
+  left: 85.42%;
+  top: 53.5%;
+  width: 10.5%;
+  height: 21%;
+}
+html[data-edition="roof"] .hero .hole {
+  left: 79.76%;
+  top: 21.30%;
+  width: 13.5%;
+  height: 18.5%;
+}
+html[data-edition="roof"] .lamp::before {
+  background: radial-gradient(ellipse at center, rgba(255, 206, 115, 0.65) 8%, rgba(242, 162, 62, 0.26) 44%, transparent 74%);
+  inset: -14% -24%;
+  transform: none;
+}
+html[data-edition="roof"] .hole::before {
+  inset: 10%;
+  border: 1.5px solid var(--accent);
+  transform: rotate(-18deg);
+  box-shadow: 0 0 12px var(--card-glow);
+}
+html[data-edition="roof"] .tip {
+  background: var(--card-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 14px var(--drop);
+}
+
+/* About Page Rooftop Panorama (figure.room) & Hotspots */
+html[data-edition="roof"] .room {
+  aspect-ratio: 1344 / 756;
+}
+html[data-edition="roof"] .roof-room-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 8%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(transparent, #000 8%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+html[data-edition="roof"] .room .lamp {
+  left: 87.50%;
+  top: 58.5%;
+  width: 9.5%;
+  height: 19%;
+}
+html[data-edition="roof"] .room .hole {
+  left: 80.43%;
+  top: 19.05%;
+  width: 11.5%;
+  height: 15.5%;
+}
+
+/* Category Chapter Spot Vignettes (.chapter-art.roof-art) */
+html[data-edition="roof"] .chapter-art.roof-art img {
+  mix-blend-mode: normal;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
+/* 404 Page Spot Vignette (.roof-lost-art) — Seamless in both Day & Night */
+html[data-edition="roof"] .plate {
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  margin: 0 auto !important;
+}
+html[data-edition="roof"] .plate::after {
+  display: none !important;
+}
+html[data-edition="roof"] .roof-lost-art {
+  display: grid;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent),
+    linear-gradient(transparent, #000 10%, #000 89%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent),
+    linear-gradient(transparent, #000 10%, #000 89%, transparent);
+  mask-composite: intersect;
+}
+html[data-edition="roof"] .roof-lost-art img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  mask-image: none !important;
+}
+html[data-edition="roof"] .missing .hole {
+  left: 57.92%;
+  top: 37.22%;
+  width: 22%;
+  height: 26%;
+}
+
+/* --------------------------------------------------------------------------
+   4. ASTRONOMICAL SVG MICRO-MOTION (HERO OVERLAY & PERIPHERAL RAILS)
+   -------------------------------------------------------------------------- */
+@keyframes roofLensWave {
+  0%   { transform: scale(0.88); opacity: 0; }
+  20%  { opacity: 0.50; }
+  82%  { transform: scale(1.92); opacity: 0; }
+  100% { transform: scale(1.92); opacity: 0; }
+}
+@keyframes roofDialSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes roofBeamDrift {
+  from { stroke-dashoffset: 72; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes roofTrailGlide {
+  from { stroke-dashoffset: 320; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes roofLanternGlow {
+  0%, 100% { opacity: 0.42; transform: scale(0.95); }
+  50%      { opacity: 0.84; transform: scale(1.06); }
+}
+@keyframes roofStarBreathe {
+  0%, 100% { opacity: 0.22; transform: scale(0.82); }
+  50%      { opacity: 0.92; transform: scale(1.14); }
+}
+@keyframes roofRailFlow {
+  from { stroke-dashoffset: 340; }
+  to   { stroke-dashoffset: 0; }
+}
+
+html[data-edition="roof"] .roof-scene-fx {
+  color: var(--accent);
+}
+.roof-lens-1 {
+  transform-origin: 1072px 161px;
+  animation: roofLensWave 8.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.roof-lens-2 {
+  transform-origin: 1072px 161px;
+  animation: roofLensWave 8.6s cubic-bezier(0.22, 1, 0.36, 1) -4.3s infinite;
+}
+.roof-bh-dial {
+  transform-origin: 1072px 161px;
+  animation: roofDialSpin 56s linear infinite;
+}
+.roof-signal-beam {
+  stroke-dasharray: 5 13;
+  animation: roofBeamDrift 5.2s linear infinite;
+}
+.roof-celestial-arc {
+  stroke-dasharray: 44 276;
+  animation: roofTrailGlide 24s linear infinite;
+}
+.roof-night-fx {
+  opacity: 0;
+  transition: opacity 420ms var(--ease);
+}
+html:root[data-theme="dark"] .roof-night-fx {
+  opacity: 1;
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-theme="auto"] .roof-night-fx {
+    opacity: 1;
+  }
+}
+.roof-lantern-halo {
+  transform-origin: 1148px 432px;
+  animation: roofLanternGlow 4.6s ease-in-out infinite;
+}
+.roof-star-1 {
+  transform-origin: 942px 96px;
+  animation: roofStarBreathe 5.6s ease-in-out infinite;
+}
+.roof-star-2 {
+  transform-origin: 1218px 236px;
+  animation: roofStarBreathe 7.1s ease-in-out -2.6s infinite;
+}
+
+/* Peripheral 1:1 Celestial Margin Rails (Wide Desktop >= 76rem Only) */
+.roof-rails {
+  display: none;
+}
+@media (min-width: 76rem) {
+  html[data-edition="roof"] .roof-rails {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    color: var(--accent);
+    opacity: 0.42;
+  }
+  html:root[data-edition="roof"][data-theme="dark"] .roof-rails {
+    opacity: 0.62;
+  }
+}
+@media (min-width: 76rem) and (prefers-color-scheme: dark) {
+  html:root[data-edition="roof"][data-theme="auto"] .roof-rails {
+    opacity: 0.62;
+  }
+}
+.rail-pulse-l {
+  stroke-dasharray: 34 306;
+  animation: roofRailFlow 16s linear infinite;
+}
+.rail-arc-r {
+  stroke-dasharray: 42 298;
+  animation: roofRailFlow 19s linear -6s infinite;
+}
+.rail-dial-cw {
+  transform-origin: 26px 268px;
+  animation: roofDialSpin 48s linear infinite;
+}
+.rail-rip-1 {
+  transform-origin: 23px 450px;
+  animation: roofLensWave 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.rail-star-a {
+  transform-origin: 26px 523px;
+  animation: roofStarBreathe 6.4s ease-in-out -1.5s infinite;
+}
+.rail-star-b {
+  transform-origin: 31px 242px;
+  animation: roofStarBreathe 7.6s ease-in-out -3.8s infinite;
+}
+.rail-mote {
+  transform-origin: 19px 642px;
+  animation: roofStarBreathe 5.2s ease-in-out -0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roof-lens-1, .roof-lens-2, .roof-bh-dial, .roof-signal-beam, .roof-celestial-arc,
+  .roof-lantern-halo, .roof-star-1, .roof-star-2,
+  .rail-pulse-l, .rail-arc-r, .rail-dial-cw, .rail-rip-1, .rail-star-a, .rail-star-b, .rail-mote {
+    animation: none !important;
+  }
+  .roof-lens-1, .roof-lens-2, .rail-rip-1 {
+    opacity: 0.24;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. FROSTED STAR-ATLAS FILM CARDS, READER, MOMENTS & DIALOGS
+   -------------------------------------------------------------------------- */
+/* Homepage AI Marginalia Card (.memo) — Upright 84% Frosted Star-Atlas Film */
+html[data-edition="roof"] .memo {
+  overflow: hidden;
+  transform: none;
+  margin: .15rem 0 0;
+  padding: 1.35rem 1.5rem 1rem;
+  background:
+    radial-gradient(circle at 96% 8%, var(--card-glow), transparent 54%),
+    var(--card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 26px -8px var(--drop);
+}
+html:root[data-edition="roof"][data-theme="dark"] .memo {
+  box-shadow: 0 12px 30px -8px var(--drop), inset 0 1px 0 rgba(242, 184, 102, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+  html:root[data-edition="roof"][data-theme="auto"] .memo {
+    box-shadow: 0 12px 30px -8px var(--drop), inset 0 1px 0 rgba(242, 184, 102, 0.14);
+  }
+}
+html[data-edition="roof"] .memo::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  left: auto;
+  width: 5.2rem;
+  height: 5.2rem;
+  transform: none;
+  clip-path: none;
+  opacity: .24;
+  pointer-events: none;
+  background: none;
+  border-radius: 50%;
+  border: 1px dashed var(--crease);
+  box-shadow: inset 0 0 0 11px transparent, 0 0 0 11px rgba(124, 192, 255, 0.09);
+}
+
+/* Reader AI Annotation, TOC & Code Blocks */
+html[data-edition="roof"] .reader .annotation {
+  margin-top: 2.6rem;
+  padding: 1.15rem 1.4rem 1.05rem;
+  background:
+    radial-gradient(circle at 98% 10%, var(--card-glow), transparent 52%),
+    var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-left: 2.5px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px -8px var(--drop);
+}
+html[data-edition="roof"] .contents {
+  background: var(--card-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: .2rem 1rem;
+}
+html[data-edition="roof"] .prose pre {
+  background: var(--page);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px -6px var(--drop);
+}
+html[data-edition="roof"] .prose :not(pre) > code {
+  background: var(--slip);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+}
+
+/* Moments ("不想上班") Frosted Observation Date Tag */
+html[data-edition="roof"] .leaf {
+  transform: none !important;
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-top: 3px solid var(--green);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px -4px var(--drop);
+}
+html[data-edition="roof"] .leaf::before,
+html[data-edition="roof"] .leaf::after {
+  display: none;
+}
+
+/* About Page Vinyl Song Thumbnails & Edition Footnote Card */
+html[data-edition="roof"] .about-songs li::before {
+  border-radius: 8px;
+  transform: none !important;
+  box-shadow: 0 4px 12px -2px var(--drop);
+  border: 1px solid var(--card-border);
+}
+html[data-edition="roof"] .roof-editions-note {
+  max-width: 40rem;
+  margin: 2.4rem auto 0;
+  padding: 1.15rem 1.35rem;
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  font-size: .94rem;
+  line-height: 1.82;
+  color: var(--sub);
+}
+html[data-edition="roof"] .roof-editions-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: .75rem;
+}
+html[data-edition="roof"] .roof-editions-links button {
+  min-height: 40px;
+  padding: 0 .95rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--page);
+  color: var(--accent);
+  font: 500 .85rem/1 var(--ui);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-edition="roof"] .roof-editions-links button:hover {
+    background: var(--wash);
+    border-color: var(--accent);
+  }
+}
+
+/* Frosted Modals (Search & Black Hole Catch) & Back-to-Top Pill */
+html[data-edition="roof"] dialog {
+  background: var(--card-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px -8px var(--drop);
+}
+html[data-edition="roof"] #catch-dialog {
+  border-radius: 14px;
+}
+html[data-edition="roof"] dialog::backdrop {
+  background: rgba(11, 18, 32, 0.56);
+  backdrop-filter: blur(3px);
+}
+html[data-edition="roof"] .cta {
+  box-shadow: 0 4px 14px -2px var(--card-glow);
+}
+html[data-edition="roof"] .to-top {
+  background: var(--card-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+}
+
+@media (max-width: 44rem) {
+  .head {
+    gap: .16rem .35rem;
+  }
+  .brand {
+    font-size: 1.14rem;
+    gap: .25rem;
+    margin-left: 0;
+  }
+  .brand .symbol {
+    width: 2.05rem;
+    height: 1.72rem;
+  }
+  .tools {
+    gap: .08rem;
+    margin-right: -.35rem;
+  }
+  .tools button:not(#edition-toggle) {
+    width: 38px;
+  }
+  .tools #edition-toggle.edition-switch {
+    padding-inline: .4rem;
+    gap: .08rem;
+    margin-right: .05rem;
+    font-size: .75rem;
+  }
+  .edition-switch .ed-opt {
+    padding: .12rem .08rem;
+  }
+}

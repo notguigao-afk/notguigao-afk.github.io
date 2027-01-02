@@ -2,7 +2,7 @@
   <div class="frame spread">
     <div class="opening">
       {{- $lines := site.Params.journal.tagline -}}
-      <h1 id="motto">{{ index $lines 0 }}<span class="second"><span class="brush">{{ index $lines 1 }}<svg viewBox="0 0 160 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9Q65-4 156 5l-5 2 8 1-7 1 4 1-8 .5 2 1Q82 7 6 16l3-2-8-.2 3-1L0 11Z"/><path d="M36 16q54-9 110-3l-6 1q-39-3-104 3Z"/></svg></span></span></h1>
+      <h1 id="motto">{{ index $lines 0 }}<span class="second"><span class="brush">{{ index $lines 1 }}<svg class="desk-brush" viewBox="0 0 160 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9Q65-4 156 5l-5 2 8 1-7 1 4 1-8 .5 2 1Q82 7 6 16l3-2-8-.2 3-1L0 11Z"/><path d="M36 16q54-9 110-3l-6 1q-39-3-104 3Z"/></svg><svg class="roof-only roof-orbit-line" viewBox="0 0 132 14" preserveAspectRatio="none" aria-hidden="true"><path class="orb-1" d="M2 10Q64 1 130 6"/><path class="orb-2" d="M24 12.5Q78 6.5 124 9.5"/></svg></span></span></h1>
       <div class="opener">
         <p>往黑洞里扔了 <b>{{ . }}</b> 篇，居然都还在。</p>
         <div class="desk-actions">
@@ -11,10 +11,39 @@
         </div>
       </div>
     </div>
-    <figure class="scene" aria-label="窗边的水彩书桌。台灯可以切换昼夜，桌角的黑洞里能捞到文章。">
-      <div class="art" aria-hidden="true">
+    <figure class="scene" aria-label="海湾天台与窗边书桌。灯具可以切换昼夜，黑洞里能捞到文章。">
+      <div class="art desk-scene-art" aria-hidden="true">
         {{ partial "desk_painting.html" (slice "day" "night") }}
         <svg class="steam" aria-hidden="true" viewBox="0 0 42 63"><path d="M14 59C33 43-3 36 18 16"/><path d="M27 52C45 37 10 26 30 4"/></svg>
+      </div>
+      <div class="roof-only roof-art roof-scene-art" aria-hidden="true">
+        {{ partial "roof_painting.html" (slice "day" "night") }}
+        <svg class="roof-scene-fx" viewBox="0 0 1344 756" aria-hidden="true">
+          <defs>
+            <radialGradient id="roofAmberHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFCA70" stop-opacity="0.46"/>
+              <stop offset="55%" stop-color="#F59E36" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#F59E36" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M 792 38 A 420 420 0 0 1 1296 318" fill="none" stroke="currentColor" stroke-width="0.95" stroke-opacity="0.22"/>
+          <path class="roof-celestial-arc" d="M 792 38 A 420 420 0 0 1 1296 318" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-opacity="0.62"/>
+          <line class="roof-signal-beam" x1="884" y1="298" x2="1018" y2="200" stroke="currentColor" stroke-width="1.15" stroke-opacity="0.38" stroke-linecap="round"/>
+          <circle class="roof-lens-1" cx="1072" cy="161" r="48" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <circle class="roof-lens-2" cx="1072" cy="161" r="48" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <g class="roof-bh-dial" opacity="0.44">
+            <circle cx="1072" cy="161" r="68" fill="none" stroke="currentColor" stroke-width="0.85" stroke-dasharray="16 10 3 10"/>
+            <line x1="1072" y1="88" x2="1072" y2="96" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="1072" y1="226" x2="1072" y2="234" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="999" y1="161" x2="1007" y2="161" stroke="currentColor" stroke-width="1.1"/>
+            <line x1="1137" y1="161" x2="1145" y2="161" stroke="currentColor" stroke-width="1.1"/>
+          </g>
+          <g class="roof-night-fx">
+            <circle class="roof-lantern-halo" cx="1148" cy="432" r="78" fill="url(#roofAmberHalo)"/>
+            <path class="roof-star-1" d="M 942 88 L 944 94 L 950 96 L 944 98 L 942 104 L 940 98 L 934 96 L 940 94 Z" fill="#BEE2FF"/>
+            <path class="roof-star-2" d="M 1218 229 L 1219.6 234.4 L 1225 236 L 1219.6 237.6 L 1218 243 L 1216.4 237.6 L 1211 236 L 1216.4 234.4 Z" fill="#FFE1A8"/>
+          </g>
+        </svg>
       </div>
       {{ partial "desk_spots.html" . }}
     </figure>

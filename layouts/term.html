@@ -18,8 +18,13 @@
     </div>
     {{ if $category }}
       {{ with resources.Get (printf "desk/%s.webp" $term) }}
-        <div class="chapter-art art" aria-hidden="true">
+        <div class="chapter-art desk-chapter-art art" aria-hidden="true">
           {{ partial "desk_painting.html" (slice $term (printf "%s-night" $term)) }}
+        </div>
+      {{ end }}
+      {{ with resources.Get (printf "roof/%s.webp" $term) }}
+        <div class="roof-only chapter-art roof-art" aria-hidden="true">
+          {{ partial "roof_painting.html" (slice $term (printf "%s-night" $term)) }}
         </div>
       {{ end }}
     {{ end }}

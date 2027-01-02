@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}" data-edition="proof">
+<html lang="{{ site.Language }}" dir="{{ .Language.Direction | default "auto" }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}" data-edition="roof">
 <head>
   {{ partial "head.html" . }}
 </head>
 <body id="top"{{ if .Param "ShowCodeCopyButtons" }} data-copy{{ end }} data-page="{{ .RelPermalink }}">
   <a href="#main" class="skip-link">跳到正文</a>
   {{ partialCached "desk_symbols.html" . }}
+  {{ partialCached "roof_rails.html" . }}
   <div class="site">
     {{ partial "header.html" . }}
     <main id="main" tabindex="-1"{{ if not .IsHome }} class="frame"{{ end }}>

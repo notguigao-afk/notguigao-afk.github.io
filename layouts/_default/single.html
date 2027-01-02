@@ -6,21 +6,32 @@
     <span>/dev/null · DUAL-EDITION ARCHITECTURE</span>
   </div>
   <h1>关于这里</h1>
-  <figure class="room" aria-label="窗外是海湾，椅背上搭着一件黄雨衣。书桌上摊着本子，台灯旁有个黑洞。">
-    <div class="art" aria-hidden="true">
+  <figure class="room" aria-label="窗外是海湾，椅背上搭着一件黄雨衣。灯具旁有个能捞旧文的黑洞。">
+    <div class="art desk-room-art" aria-hidden="true">
       {{ partial "desk_painting.html" (slice "room" "room-night") }}
+    </div>
+    <div class="roof-only roof-art roof-room-art" aria-hidden="true">
+      {{ partial "roof_painting.html" (slice "room" "room-night") }}
     </div>
     {{ partial "desk_spots.html" . }}
   </figure>
   <div class="about">{{ .Content }}</div>
+  <section class="roof-only roof-editions-note" aria-label="版式切换">
+    <p>现在停在海湾楼顶的<strong>「天台」</strong>——同一栋楼走下楼梯，还能切回屋里的<strong>「水彩」</strong>书桌，或者翻看纯排版的<strong>「校样」</strong>（快捷键 <code>Alt + E</code>）。</p>
+    <div class="roof-editions-links">
+      <button type="button" data-set-edition="desk">下楼回「水彩」书桌 →</button>
+      <button type="button" data-set-edition="proof">翻看「校样」版式 →</button>
+    </div>
+  </section>
   <section class="proof-only proof-editions-card" aria-label="版式说明与切换">
     <div class="proof-editions-head">
-      <span>EDITION SWITCHBOARD · 双版式共存</span>
+      <span>EDITION SWITCHBOARD · 三版式共存</span>
       <span>ALT + E 即时切换</span>
     </div>
-    <p>本站同时保留两套独立审美的完整版式：当前所见的<strong>「校样（Galley Proof）」</strong>以冷亚麻新闻纸、中西文衬线混排、朱砂校对印记与页边旁批呈现；另一套<strong>「水彩（Watercolor Desk）」</strong>则以海湾窗边书房的十一幅昼夜手绘插画串联全站。点击顶栏右侧开关或下方按钮即可原位无缝切换。</p>
+    <p>本站同时保留三套独立审美的完整版式：当前所见的<strong>「校样」</strong>、楼顶海湾观测视角的<strong>「天台」</strong>，以及窗边书房手绘的<strong>「水彩」</strong>。点击顶栏右侧开关或下方按钮即可原位无缝切换。</p>
     <div class="proof-editions-actions">
-      <button type="button" class="proof-switch-btn" data-set-edition="desk">切换至「水彩书房」版式 →</button>
+      <button type="button" class="proof-switch-btn" data-set-edition="roof">切换至「天台」版式 →</button>
+      <button type="button" class="proof-switch-btn" data-set-edition="desk">切换至「水彩」版式 →</button>
     </div>
   </section>
 </article>

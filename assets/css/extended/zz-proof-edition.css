@@ -44,26 +44,22 @@ html:not([data-edition="proof"]) .meta > .proof-only:first-child + *::before {
   font-weight: 400;
 }
 /* In Watercolor Desk mode: gentle paper pill matching plum palette */
-html:not([data-edition="proof"]) .tools #edition-toggle.edition-switch {
+html[data-edition="desk"] .tools #edition-toggle.edition-switch {
   background: color-mix(in srgb, var(--wash) 52%, transparent);
   color: var(--sub);
   padding-inline: .72rem;
   margin-right: .15rem;
 }
-html:not([data-edition="proof"]) .edition-switch .ed-desk {
+html[data-edition="desk"] .edition-switch .ed-desk {
   color: var(--accent);
   font-weight: 600;
 }
-html:not([data-edition="proof"]) .edition-switch .ed-proof {
+html[data-edition="desk"] .edition-switch .ed-proof {
   color: var(--muted);
 }
 @media (hover: hover) and (pointer: fine) {
-  html:not([data-edition="proof"]) .tools #edition-toggle.edition-switch:hover {
+  html[data-edition="desk"] .tools #edition-toggle.edition-switch:hover {
     background: var(--wash);
-    color: var(--accent);
-  }
-  html:not([data-edition="proof"]) .tools #edition-toggle.edition-switch:hover .ed-proof {
-    color: var(--ink);
   }
 }
 
@@ -281,9 +277,6 @@ html[data-edition="proof"] .ghost {
   }
   html[data-edition="proof"] .tools #edition-toggle.edition-switch:hover {
     border-color: var(--strong-rule);
-  }
-  html[data-edition="proof"] .tools #edition-toggle.edition-switch:hover .ed-desk {
-    color: var(--accent);
   }
 }
 

@@ -1,0 +1,55 @@
+<div class="roof-only roof-rails" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs>
+      <linearGradient id="roofSpineFade" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="currentColor" stop-opacity="0"/>
+        <stop offset="18%" stop-color="currentColor" stop-opacity="0.32"/>
+        <stop offset="50%" stop-color="currentColor" stop-opacity="0.46"/>
+        <stop offset="82%" stop-color="currentColor" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Left 1:1 Non-Distorting Observatory Margin Rail (x in [0, 52], y in [0, 900]) -->
+    <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 5400 900" preserveAspectRatio="xMinYMid slice">
+      <g>
+        <line x1="26" y1="84" x2="26" y2="238" stroke="url(#roofSpineFade)" stroke-width="0.95" vector-effect="non-scaling-stroke"/>
+        <line x1="26" y1="298" x2="26" y2="796" stroke="url(#roofSpineFade)" stroke-width="0.95" vector-effect="non-scaling-stroke"/>
+        <line class="rail-pulse-l" x1="26" y1="96" x2="26" y2="784" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.55" vector-effect="non-scaling-stroke"/>
+
+        <!-- Subtle Declination Notches -->
+        <g stroke="currentColor" stroke-opacity="0.36" vector-effect="non-scaling-stroke">
+          <line x1="17" y1="158" x2="26" y2="158" stroke-width="0.9"/>
+          <line x1="20" y1="188" x2="26" y2="188" stroke-width="0.7"/>
+          <line x1="17" y1="382" x2="26" y2="382" stroke-width="0.9"/>
+          <line x1="20" y1="414" x2="26" y2="414" stroke-width="0.7"/>
+          <line x1="17" y1="628" x2="26" y2="628" stroke-width="0.9"/>
+        </g>
+
+        <!-- Slow Equatorial Star-Ring Emblem (cx=26, cy=268) -->
+        <g class="rail-dial-cw">
+          <circle cx="26" cy="268" r="15.5" fill="none" stroke="currentColor" stroke-width="0.95" stroke-dasharray="11 7 2.5 7" stroke-opacity="0.52"/>
+        </g>
+        <ellipse cx="26" cy="268" rx="12" ry="4.4" transform="rotate(-22 26 268)" fill="none" stroke="currentColor" stroke-width="0.95" stroke-opacity="0.62"/>
+        <circle cx="26" cy="268" r="2.6" fill="currentColor" fill-opacity="0.72"/>
+
+        <path class="rail-star-a" d="M 26 516 L 27.5 521.5 L 33 523 L 27.5 524.5 L 26 530 L 24.5 524.5 L 19 523 L 24.5 521.5 Z" fill="currentColor" fill-opacity="0.68"/>
+      </g>
+    </svg>
+
+    <!-- Right 1:1 Non-Distorting Celestial Arc Rail (local x in [0, 54], y in [0, 900]) -->
+    <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 5400 900" preserveAspectRatio="xMaxYMid slice">
+      <g transform="translate(5346, 0)">
+        <path d="M 38 104 Q 10 450 36 796" fill="none" stroke="url(#roofSpineFade)" stroke-width="0.95" vector-effect="non-scaling-stroke"/>
+        <path class="rail-arc-r" d="M 38 104 Q 10 450 36 796" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.58" vector-effect="non-scaling-stroke"/>
+
+        <!-- Gentle Gravitational Ripple Node (cx=23, cy=450) -->
+        <circle class="rail-rip-1" cx="23" cy="450" r="8" fill="none" stroke="currentColor" stroke-width="0.85"/>
+        <circle cx="23" cy="450" r="2.3" fill="currentColor" fill-opacity="0.66"/>
+
+        <path class="rail-star-b" d="M 31 236 L 32.3 240.7 L 37 242 L 32.3 243.3 L 31 248 L 29.7 243.3 L 25 242 L 29.7 240.7 Z" fill="currentColor" fill-opacity="0.62"/>
+        <circle class="rail-mote" cx="19" cy="642" r="1.7" fill="currentColor" fill-opacity="0.55"/>
+      </g>
+    </svg>
+  </svg>
+</div>

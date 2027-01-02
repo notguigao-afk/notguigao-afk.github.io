@@ -9,14 +9,17 @@
   const editionToggle = $('#edition-toggle');
   const lamp = $('#lamp');
   let themeTimer;
+  const EDITIONS = ['roof', 'desk', 'proof'];
+  const EDITION_LABELS = { roof: '天台', desk: '水彩', proof: '校样' };
   function remember() {
     try { return localStorage.getItem('pref-theme'); } catch { return null; }
   }
   function rememberEdition() {
     try {
       const q = new URLSearchParams(location.search).get('edition');
-      if (q === 'desk' || q === 'proof') return q;
-      return localStorage.getItem('pref-edition');
+      if (EDITIONS.includes(q)) return q;
+      const saved = localStorage.getItem('pref-edition');
+      return EDITIONS.includes(saved) ? saved : null;
     } catch { return null; }
   }
   function syncThemeColor() {
@@ -24,16 +27,17 @@
     if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--paper').trim() || themeColor.content;
   }
   function setEdition(choice) {
-    const ed = choice === 'desk' ? 'desk' : 'proof';
+    const ed = EDITIONS.includes(choice) ? choice : 'roof';
     root.dataset.edition = ed;
     if (editionToggle) {
-      editionToggle.setAttribute('aria-label', ed === 'proof' ? '切换到水彩书房版式' : '切换到活字校样版式');
+      editionToggle.setAttribute('aria-label', `切换版式：当前${EDITION_LABELS[ed]}（可切换天台、水彩或校样）`);
     }
     syncThemeColor();
   }
   function switchEdition(target) {
-    const next = (target === 'desk' || target === 'proof') ? target : (root.dataset.edition === 'proof' ? 'desk' : 'proof');
-    if (next === root.dataset.edition) return;
+    const cur = EDITIONS.includes(root.dataset.edition) ? root.dataset.edition : 'roof';
+    const next = EDITIONS.includes(target) ? target : EDITIONS[(EDITIONS.indexOf(cur) + 1) % EDITIONS.length];
+    if (next === cur) return;
     const apply = () => {
       setEdition(next);
       try { localStorage.setItem('pref-edition', next); } catch {}
@@ -70,7 +74,11 @@
     if (e.key === 'pref-edition' && e.newValue) setEdition(e.newValue);
   });
   toggle.addEventListener('click', changeTheme);
-  editionToggle?.addEventListener('click', () => switchEdition());
+  editionToggle?.addEventListener('click', e => {
+    const pick = e.target.closest?.('[data-ed]')?.dataset.ed;
+    if (pick && pick !== root.dataset.edition) switchEdition(pick);
+    else switchEdition();
+  });
   $$('[data-set-edition]').forEach(btn => btn.addEventListener('click', () => switchEdition(btn.dataset.setEdition)));
   lamp?.addEventListener('click', changeTheme);
 

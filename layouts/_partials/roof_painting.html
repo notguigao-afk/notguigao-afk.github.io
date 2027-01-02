@@ -1,0 +1,5 @@
+{{- /* Two registered coastal-rooftop layers for smooth Day/Night lighting transition. */ -}}
+{{- range $n, $name := . }}
+  {{- $photo := resources.Get (printf "roof/%s.webp" $name) | fingerprint }}
+  <img class="{{ if eq $n 0 }}roof-day{{ else }}roof-night{{ end }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" src="{{ $photo.RelPermalink }}" alt="" decoding="async" draggable="false">
+{{- end }}

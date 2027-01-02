@@ -4,8 +4,8 @@
     {{ partial "desk_menu.html" . }}
   </nav>
   <div class="tools">
-    <button id="edition-toggle" class="edition-switch" type="button" aria-label="切换到水彩书房版式" title="切换版式：校样 / 水彩 (Alt + E)" accesskey="e">
-      <span class="ed-opt ed-proof">校样</span><span class="ed-sep" aria-hidden="true">/</span><span class="ed-opt ed-desk">水彩</span>
+    <button id="edition-toggle" class="edition-switch" type="button" aria-label="切换版式：当前天台（点击切换天台、水彩或校样）" title="切换版式：天台 / 水彩 / 校样 (Alt + E)" accesskey="e">
+      <span class="ed-opt ed-roof" data-ed="roof">天台</span><span class="ed-sep" aria-hidden="true">/</span><span class="ed-opt ed-desk" data-ed="desk">水彩</span><span class="ed-sep" aria-hidden="true">/</span><span class="ed-opt ed-proof" data-ed="proof">校样</span>
     </button>
     <button id="search-button" aria-label="搜索文章" title="搜索文章 ( / )" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#ink-search"/></svg></button>
     <button id="theme-toggle" aria-label="切换到夜晚" title="切换主题 (Alt + T)" accesskey="t">

@@ -236,19 +236,40 @@ def check_paintings() -> None:
 
 def check_editions() -> None:
     home = public_html("index.html")
-    if 'data-edition="proof"' not in home:
-        fail('html must default to data-edition="proof"')
+    if 'data-edition="roof"' not in home:
+        fail('html must default to data-edition="roof"')
     if 'id="edition-toggle"' not in home:
         fail("header must expose #edition-toggle for seamless edition switching")
+    for ed in ("roof", "desk", "proof"):
+        if f'data-ed="{ed}"' not in home:
+            fail(f"#edition-toggle must expose {ed} option")
     if 'id="riffle-trigger"' not in home:
         fail("proof masthead must expose #riffle-trigger archive drawer")
     proof_css = read(CSS_DIR / "zz-proof-edition.css")
+    roof_css = read(CSS_DIR / "zz-rooftop-edition.css")
     if 'html:not([data-edition="proof"]) .proof-only' not in proof_css:
-        fail("zz-proof-edition.css must isolate .proof-only elements from desk edition")
+        fail("zz-proof-edition.css must isolate .proof-only elements from other editions")
+    if 'html:not([data-edition="roof"]) .roof-only' not in roof_css:
+        fail("zz-rooftop-edition.css must isolate .roof-only elements from other editions")
     if ".meta > .proof-only:first-child + *::before" not in proof_css:
-        fail("zz-proof-edition.css must suppress leading middot in desk .meta")
-    if re.search(r"font-size:\s*0\.7[0-4]rem", proof_css):
-        fail("proof edition labels must stay >= 0.75rem (12px)")
+        fail("zz-proof-edition.css must suppress leading middot in non-proof .meta")
+    if re.search(r"font-size:\s*0\.7[0-4]rem", proof_css + roof_css):
+        fail("edition labels must stay >= 0.75rem (12px)")
+    for url, layers in {
+        "index.html": ("day", "night"),
+        "about/index.html": ("room", "room-night"),
+        "categories/essays/index.html": ("essays", "essays-night"),
+        "categories/gleanings/index.html": ("gleanings", "gleanings-night"),
+        "categories/moments/index.html": ("moments", "moments-night"),
+        "404.html": ("lost", "lost-night"),
+    }.items():
+        page = public_html(url)
+        for layer in layers:
+            src = re.search(rf'src="/(roof/{layer}\.[a-f0-9]+\.webp)"', page)
+            if not src or not (PUBLIC / src[1]).is_file():
+                fail(f"missing roof/{layer} illustration on {url}")
+        if 'class="roof-day"' not in page or 'class="roof-night"' not in page:
+            fail(f"missing roof-day/roof-night layers on {url}")
 
 
 CHECKS = [

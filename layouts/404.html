@@ -5,8 +5,11 @@
     <strong>0 BYTES READ · EOF</strong>
   </div>
   <div class="plate">
-    {{ with resources.Get "desk/lost.webp" }}<img src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="一张手稿正被桌角的黑洞吞掉">{{ end }}
-    <button class="spot hole" data-fish aria-haspopup="dialog" aria-label="从桌角的黑洞捞一篇"><span class="tip">捞一篇</span></button>
+    {{ with resources.Get "desk/lost.webp" }}<img class="desk-lost-img" src="{{ (. | fingerprint).RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="一张手稿正被桌角的黑洞吞掉">{{ end }}
+    <div class="roof-only roof-art roof-lost-art" aria-hidden="true">
+      {{ partial "roof_painting.html" (slice "lost" "lost-night") }}
+    </div>
+    <button class="spot hole" data-fish aria-haspopup="dialog" aria-label="从黑洞捞一篇"><span class="tip">捞一篇</span></button>
   </div>
   <h1>没有这一页</h1>
   <p>这篇倒是真的被吞掉了。</p>
