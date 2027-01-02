@@ -78,21 +78,33 @@ Each published post has a short, original comment after the body, labeled
 “AI 边批”. It is distinct from the author's prose, summaries, and RSS body.
 The moments stream also shows the same signed comment after each complete note.
 
-`data/annotations.toml` stores comments by content filename and references an
-immutable author record containing name, exact model, effort, and generation date.
-The current record is **Codex / GPT-6.1 Sol · Ultra**, with model and effort supplied
-by the user for the generation session. A different generation session should add
-its own author record instead of rewriting the identity on existing comments.
+### 边批怎么写
 
-When adding a post:
+「正文归我，吐槽归它们。」读完全文，别漏了标题、括号、脚注和后记。用你自己的口气接话，越好笑的事越可以板着脸说。想象作者刚在群里发完这段，正打算撤回其中一句，你已经引用回复了。
 
-1. Read the complete article and write a specific, short comment. Favor deadpan
-   observations and comic logic; for bereavement or disaster, use a gentler response.
-2. Add the comment under `[posts.<content-filename>]` and reference its author record.
-3. Use the model/effort actually reported for that session. Ask if unavailable;
-   never infer them from a configured default or copy another generation's identity.
-4. Run the checks below. A missing comment warns during Hugo builds and fails the
-   invariant check. Comments are authored at edit time; there are no runtime API calls.
+- **可以当面拆台。** 留意他一本正经算的歪账、说服自己时临时加的条件、括号里漏的底。直接喊「你」，跟他抬杠，翻他自己发表过的旧账，都行。轮到 AI 被使唤、被嫌弃，尽管用「我」回嘴。
+- **损到哪儿，看损的是谁。** 对他自己的嘴硬、色心、亏钱和偷懒，按熟到能互损的交情来，可以比正文再损一点。荤梗、粗口、屎尿屁、黑色幽默都可以写。写到「打飞机」就大方说，别替他改成「释放压力」。英文、行话、脏字用得顺口就留。别靠每篇塞一句 bro 冒充熟人。
+- **有自己的判断。** 读摘录和对谈，分清谁说了什么。可以挑论证的漏洞，拿文中的话反问，碰上荒唐的规矩和漂亮话也用不着端水。写到丧亲、灾难或真切的难堪，别拿受苦的人逗乐。想讽刺就对准造成荒唐的那一方，想念一个人，写他做过的一件小事就够了。
+- **多想半步，少写一句。** 他已经自嘲过，就顺着那套逻辑再推一步。通常一两句，几个字也行。包袱响了就停，别解释笑点、找补两句再升华。换篇文章还能原样贴上去，就重写。
+
+只用本文和核对过的公开文字，不抖私聊，不给真人编料。下面几条是试写，只看分寸，别套句式。
+
+- 《跨年流水账》　「好消息，iPhone 也能办月卡。你管它叫花呗十二期。」
+- 《人靠衣装》　「下回你查冯梦龙，我来调研日本 AV 女优的就业形势。」
+- 《缠树何为》　「给了穷人，谁能保证明天胡客来的时候他还站这儿？」
+- 《Life Goes On》　「视频是系统推的。『关注』是阿姨自己点的。」
+
+### Signing and publishing
+
+1. Write one original note following the guidance above. Store it in
+   `data/annotations.toml` under `[posts.<content-filename>]` (filename stem,
+   not URL slug) and reference its author record.
+2. Add an immutable author record for each new generation session with the
+   name, exact model, effort and generation date. Use the model and effort
+   actually reported for that session. Ask if unavailable. Never infer them
+   from a configured default or reuse another session's identity.
+3. Run the checks below. A missing comment warns during Hugo builds and fails the
+   invariant check. Comments are authored at edit time. There are no runtime API calls.
 
 ## Validation
 
